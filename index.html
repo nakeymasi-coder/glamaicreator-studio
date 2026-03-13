@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GlamorousGrammyGlowUp Character-Inspired Generator</title>
+<style>
+:root{
+  --bg:#0b1020; --panel:#131c31; --line:#2d3a63; --text:#f8fafc; --muted:#cbd5e1;
+  --blue:#4F46E5; --gold:#F59E0B; --dark:#0f172a; --danger:#dc2626;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--text); padding:24px;
+  background:
+    radial-gradient(circle at top left, rgba(79,70,229,.18), transparent 28%),
+    radial-gradient(circle at top right, rgba(245,158,11,.14), transparent 22%),
+    linear-gradient(180deg,#07101f 0%,#0b1020 100%);
+}
+.container{max-width:1420px;margin:0 auto}
+h1{margin:0 0 8px;font-size:34px;color:var(--gold)}
+.subtitle{margin:0 0 20px;color:var(--muted);line-height:1.5;font-size:15px}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+.panel{
+  background:linear-gradient(180deg, rgba(26,37,66,.96), rgba(19,28,49,.98));
+  border:1px solid var(--line); border-radius:18px; padding:18px;
+  box-shadow:0 20px 40px rgba(0,0,0,.28);
+}
+.panel h2{margin:0 0 14px;font-size:20px;color:#fff}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1 / -1}
+label{font-size:13px;color:#dbeafe;font-weight:700;letter-spacing:.2px}
+select,input,textarea{
+  width:100%; background:var(--dark); color:#fff; border:1px solid #32406b;
+  border-radius:12px; padding:12px; font-size:14px; outline:none;
+}
+select[multiple]{min-height:160px}
+textarea{min-height:90px;resize:vertical}
+.hint{font-size:12px;color:#94a3b8;line-height:1.45}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+button{
+  border:none;border-radius:12px;padding:12px 16px;font-size:14px;font-weight:700;
+  cursor:pointer;transition:.18s ease;
+}
+button:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.primary{background:var(--blue);color:#fff}
+.gold{background:var(--gold);color:#111827}
+.ghost{background:#243252;color:#fff}
+.danger{background:var(--danger);color:#fff}
+.promptbox{
+  background:#08101f;border:1px solid #2e3b66;border-radius:16px;padding:16px;
+  min-height:520px;white-space:pre-wrap;line-height:1.6;color:#f8fafc;font-size:15px;
+}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.badge{
+  background:#1e2a48;color:#cbd5e1;border:1px solid #32406b;border-radius:999px;
+  padding:7px 10px;font-size:12px;font-weight:700;
+}
+.tiny{margin-top:10px;font-size:12px;color:#94a3b8}
+.saved-list{display:grid;gap:12px;margin-top:14px}
+.saved-card{background:#0b1326;border:1px solid #2f3d67;border-radius:14px;padding:14px}
+.saved-card p{margin:0 0 12px;white-space:pre-wrap;line-height:1.5;color:#e5e7eb;font-size:14px}
+.saved-actions{display:flex;gap:8px;flex-wrap:wrap}
+.section-spacer{margin-top:20px}
+.copy-status{margin-top:12px;font-size:13px;color:#93c5fd;min-height:18px}
+.female-only,.male-only{display:flex;flex-direction:column;gap:6px}
+@media (max-width:980px){.grid{grid-template-columns:1fr}}
+@media (max-width:720px){.fields{grid-template-columns:1fr} h1{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>GlamorousGrammyGlowUp AI Creator Studio</h1>
+  <p class="subtitle">Design bold AI characters, stunning visuals, and luxury-style digital creations using powerful creator tools built for beginners and digital entrepreneurs.</p>
+
+
+  <div class="panel" style="margin-bottom:20px;">
+    <h2>How To Use The AI Creator Studio</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
+      <div style="background:#0b1326;border:1px solid #2f3d67;border-radius:14px;padding:14px;">
+        <strong style="display:block;margin-bottom:6px;color:#fff;">1. Choose your character details</strong>
+        <div style="color:#cbd5e1;font-size:14px;line-height:1.5;">Select things like hair, outfits, accessories, scenes, and lighting.</div>
+      </div>
+      <div style="background:#0b1326;border:1px solid #2f3d67;border-radius:14px;padding:14px;">
+        <strong style="display:block;margin-bottom:6px;color:#fff;">2. Select multiple options if you want</strong>
+        <div style="color:#cbd5e1;font-size:14px;line-height:1.5;">Hold <b>CTRL</b> on Windows or <b>COMMAND</b> on Mac while clicking.</div>
+      </div>
+      <div style="background:#0b1326;border:1px solid #2f3d67;border-radius:14px;padding:14px;">
+        <strong style="display:block;margin-bottom:6px;color:#fff;">3. Click “Generate Prompt”</strong>
+        <div style="color:#cbd5e1;font-size:14px;line-height:1.5;">The tool will build a full AI image prompt based on your selections.</div>
+      </div>
+      <div style="background:#0b1326;border:1px solid #2f3d67;border-radius:14px;padding:14px;">
+        <strong style="display:block;margin-bottom:6px;color:#fff;">4. Copy the prompt</strong>
+        <div style="color:#cbd5e1;font-size:14px;line-height:1.5;">This generator creates detailed AI image prompts you can paste into tools like ChatGPT, MidJourney, DALL·E, Leonardo, or other AI image generators to create your character visuals.</div>
+      </div>
+      <div style="background:#0b1326;border:1px solid #2f3d67;border-radius:14px;padding:14px;">
+        <strong style="display:block;margin-bottom:6px;color:#fff;">5. Create your visual</strong>
+        <div style="color:#cbd5e1;font-size:14px;line-height:1.5;">Use the image for digital products, content, branding, or creative projects.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="panel">
+        <h2>Build Your Character</h2>
+        <div class="fields">
+          <div class="field full" style="background:#0b1326;border:1px solid #2f3d67;border-radius:14px;padding:14px;">
+            <label style="font-size:16px;color:#fff;">Group / Family Builder</label>
+            <div class="hint" style="margin-bottom:10px;">Use this when you want a woman + man + baby, couples, siblings, or a whole family image. Character 1 uses the full detailed builder below. Characters 2–4 use the family add-on cards. If Character Count is more than 1, the generator will treat it like a multi-character image automatically.</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="field"><label for="builderMode">Builder Mode</label><select id="builderMode"><option value="Single Character">Single Character</option><option value="Multi-Character">Multi-Character</option></select></div>
+              <div class="field"><label for="characterCount">Character Count</label><select id="characterCount"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+              <div class="field"><label for="groupType">Group Type</label><select id="groupType"><option>Couple</option><option>Family</option><option>Mother and baby</option><option>Father and baby</option><option>Siblings</option><option>Best friends</option><option>Custom group</option></select></div>
+              <div class="field"><label for="groupMood">Group Mood</label><select id="groupMood"><option>Warm family energy</option><option>Luxury family portrait</option><option>Playful and joyful</option><option>Editorial power couple</option><option>Soft loving energy</option><option>Boss family vibe</option><option>Coordinated glam energy</option><option>Vacation family energy</option><option>Candid laughter</option><option>Protective loving pose</option><option>High-fashion group energy</option><option>Celebration energy</option></select></div>
+              <div class="field"><label for="groupPose">Group Pose</label><select id="groupPose"><option>Standing together</option><option>Walking together</option><option>Baby in arms</option><option>Holding hands</option><option>Couple with baby centered</option><option>Seated family portrait</option><option>Parents flanking baby</option><option>Group hug</option><option>Editorial staggered lineup</option><option>Candid movement pose</option><option>Protective circle pose</option><option>Fashion campaign family pose</option><option>Walking down the aisle</option><option>Toast in the air</option><option>Bridal party lineup</option><option>Circle cheers pose</option><option>Flower toss moment</option><option>Romantic first look pose</option></select></div>
+              <div class="field"><label for="coordinationStyle">Coordination Style</label><select id="coordinationStyle"><option>Coordinated color palette</option><option>Matching luxury neutrals</option><option>Streetwear coordination</option><option>Soft pastel coordination</option><option>Bold color blocking</option><option>Denim story</option><option>All black luxury</option><option>Mixed textures but cohesive</option><option>Monochrome family styling</option><option>Glam editorial coordination</option><option>Wedding whites and champagne tones</option><option>Galentine's pink and red glam</option><option>Black tie formal story</option><option>Soft floral palette</option><option>Rich jewel tones</option></select></div>
+              <div class="field"><label for="eventStory">Event Story</label><select id="eventStory"><option>None</option><option>Luxury wedding ceremony</option><option>Chapel wedding aisle moment</option><option>Bride and groom with toddler flower toss</option><option>Romantic first look</option><option>Reception champagne toast</option><option>Galentine's Day champagne toast</option><option>Birthday dinner celebration</option><option>Baby shower glam setup</option><option>Vacation family moment</option><option>Holiday portrait moment</option><option>Graduation family celebration</option><option>Proposal moment</option><option>Anniversary dinner scene</option><option>Girls night luxury toast</option><option>Sunday best church family portrait</option><option>Family picnic day</option><option>Red carpet group entrance</option><option>Bridal party glam scene</option><option>Maternity family portrait</option></select></div>
+              <div class="field"><label for="eventAction">Event Action</label><select id="eventAction"><option>None</option><option>Toasting champagne glasses</option><option>Walking down the aisle</option><option>Toddler throwing flowers</option><option>Holding hands and smiling</option><option>Kissing on the forehead</option><option>Bridal veil flowing in motion</option><option>Laughing together</option><option>Holding bouquet and train</option><option>Cutting the cake</option><option>Dancing together</option><option>Looking at each other lovingly</option><option>Cheering in the air</option><option>Throwing confetti</option><option>Holding a baby together</option><option>Family cuddle moment</option><option>Group selfie celebration</option><option>Walking arm in arm</option><option>Sharing a toast</option><option>Flower girl leading the aisle</option></select></div>
+              <div class="field"><label for="eventProps">Event Props</label><select id="eventProps" multiple><option>Champagne glasses</option><option>Wedding bouquet</option><option>Flower petals</option><option>Aisle runner</option><option>Candlelit chapel</option><option>Bridesmaid bouquets</option><option>Ring box</option><option>Tiered wedding cake</option><option>Reception table décor</option><option>Veil and train</option><option>Toast glasses</option><option>Heart balloons</option><option>Gift bags</option><option>Confetti poppers</option><option>Rose petals</option><option>Bridal arch</option><option>Pearl gloves</option><option>Floral crown</option><option>Mini flower basket</option><option>Ribbon wands</option></select></div>
+              <div class="field"><label for="groupSceneOverride">Group Scene Vibe</label><select id="groupSceneOverride"><option>Use main scene</option><option>Luxury chapel</option><option>Wedding aisle</option><option>Candlelit chapel</option><option>Reception ballroom</option><option>Garden wedding</option><option>Galentine's dinner table</option><option>Pink champagne lounge</option><option>Rooftop celebration</option><option>Private dining room</option><option>Flower-filled studio set</option><option>Luxury church steps</option></select></div>
+              <div class="field full"><label for="groupNotes">Group Notes</label><input id="groupNotes" type="text" placeholder="Example: bride and groom in a chapel while a toddler throws flowers down the aisle, or a Galentine's group toasting champagne in matching pink looks"></div>
+            </div>
+          </div>
+
+          <div class="field"><label for="mode">Mode</label><select id="mode"></select></div>
+          <div class="field"><label for="gender">Gender</label><select id="gender"><option value="Female">Female</option><option value="Male">Male</option><option value="Nonbinary">Nonbinary</option></select></div>
+
+          <div class="field female-only"><label for="characterPreset">Character-Inspired Preset</label><select id="characterPreset"></select><div class="hint">Pick a preset from your uploaded doll looks, then tweak it. New hyper-real presets are included too. For multi-select boxes, hold Ctrl on Windows or Command on Mac. Use None / Skip when you do not want something from a section.</div></div>
+          <div class="field"><label for="characterTitle">Character Name / Title</label><input id="characterTitle" type="text" placeholder="Example: The Neon Glam CEO"></div>
+          <div class="field"><label for="colorPalette">Color Palette</label><select id="colorPalette" multiple></select></div>
+          <div class="field"><label for="ethnicity">Ethnicity / Features</label><select id="ethnicity"></select></div>
+          <div class="field"><label for="skinTone">Skin Tone</label><select id="skinTone"></select></div>
+          <div class="field"><label for="bodyType">Body Type</label><select id="bodyType" multiple></select></div>
+          <div class="field"><label for="heightVibe">Height</label><select id="heightVibe" multiple></select></div>
+          <div class="field"><label for="ageVibe">Age Vibe</label><select id="ageVibe" multiple></select></div>
+          <div class="field"><label for="expressionMood">Expression / Mood</label><select id="expressionMood" multiple></select></div>
+          <div class="field"><label for="hairStyle">Hairstyle</label><select id="hairStyle" multiple></select></div>
+          <div class="field"><label for="hairColor">Hair Color</label><select id="hairColor" multiple></select></div>
+
+          <div class="field female-only"><label for="makeup">Makeup Base</label><select id="makeup" multiple></select></div>
+          <div class="field female-only"><label for="eyeshadow">Eyeshadow</label><select id="eyeshadow" multiple></select></div>
+          <div class="field female-only"><label for="eyebrows">Eyebrows</label><select id="eyebrows" multiple></select></div>
+          <div class="field female-only"><label for="lipCombo">Lip Combo</label><select id="lipCombo" multiple></select></div>
+          <div class="field female-only"><label for="faceDetails">Face Details</label><select id="faceDetails" multiple></select></div>
+          <div class="field female-only"><label for="dollFace">Doll Face Proportions</label><select id="dollFace" multiple></select></div>
+          <div class="field female-only"><label for="babyHair">Baby Hair Intensity</label><select id="babyHair" multiple></select></div>
+          <div class="field female-only"><label for="lashes">Lashes</label><select id="lashes" multiple></select></div>
+          <div class="field female-only"><label for="nailShape">Nail Shape</label><select id="nailShape" multiple></select></div>
+          <div class="field female-only"><label for="nailDesign">Nail Design</label><select id="nailDesign" multiple></select></div>
+          <div class="field male-only"><label for="grooming">Grooming</label><select id="grooming" multiple></select></div>
+
+          <div class="field"><label for="eyes">Eye Color</label><select id="eyes" multiple></select></div>
+          <div class="field"><label for="accessory">Accessories</label><select id="accessory" multiple></select></div>
+          <div class="field"><label for="outfitTop">Outfit Top</label><select id="outfitTop" multiple></select></div>
+          <div class="field"><label for="outfitBottom">Outfit Bottom</label><select id="outfitBottom" multiple></select></div>
+          <div class="field"><label for="shoeType">Shoe Type</label><select id="shoeType" multiple></select></div>
+          <div class="field"><label for="shoeBrand">Shoe Brand</label><select id="shoeBrand" multiple></select></div>
+          <div class="field"><label for="poseBase">Pose Base</label><select id="poseBase" multiple></select></div>
+          <div class="field"><label for="poseStyle">Pose Style</label><select id="poseStyle" multiple></select></div>
+          <div class="field"><label for="handProps">Hand Props</label><select id="handProps" multiple></select></div>
+          <div class="field"><label for="sceneCategory">Scene Category</label><select id="sceneCategory"></select></div>
+          <div class="field"><label for="sceneLocation">Scene Location</label><select id="sceneLocation" multiple></select></div>
+          <div class="field"><label for="weatherAtmosphere">Background Weather / Atmosphere</label><select id="weatherAtmosphere" multiple></select></div>
+          <div class="field"><label for="lighting">Lighting</label><select id="lighting" multiple></select></div>
+          <div class="field"><label for="cameraAngle">Camera Angle</label><select id="cameraAngle" multiple></select></div>
+          <div class="field"><label for="framingCrop">Framing / Crop</label><select id="framingCrop" multiple></select></div>
+          <div class="field"><label for="styleStrength">Image Style Strength</label><select id="styleStrength"><option>Subtle realism</option><option>Balanced glam</option><option>Strong glam editorial</option><option>Full hyper-real doll</option><option>Ultra editorial intensity</option></select></div>
+          <div class="field"><label for="upscale">Upscale</label><select id="upscale"><option>Standard detail</option><option>Ultra-detailed 4K upscale</option><option>Ultra-detailed 8K upscale</option></select></div>
+
+          <div id="character2Card" class="field full" style="background:#0b1326;border:1px solid #2f3d67;border-radius:14px;padding:14px;display:none;">
+            <label style="font-size:16px;color:#fff;">Character 2 Add-On</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;">
+              <div class="field"><label for="char2Role">Role / Title</label><input id="char2Role" type="text" placeholder="Example: father, boyfriend, sister"></div>
+              <div class="field"><label for="char2Gender">Gender</label><select id="char2Gender"><option>Male</option><option>Female</option><option>Nonbinary</option><option>Baby</option><option>Toddler</option></select></div>
+              <div class="field"><label for="char2Ethnicity">Ethnicity / Features</label><select id="char2Ethnicity"></select></div>
+              <div class="field"><label for="char2SkinTone">Skin Tone</label><select id="char2SkinTone"></select></div>
+              <div class="field"><label for="char2HairStyle">Hair Style</label><input id="char2HairStyle" type="text" placeholder="Example: taper fade, curls, baby curls"></div>
+              <div class="field"><label for="char2HairColor">Hair Color</label><select id="char2HairColor" multiple></select></div>
+              <div class="field"><label for="char2Outfit">Outfit</label><input id="char2Outfit" type="text" placeholder="Example: bomber jacket and cargos"></div>
+              <div class="field"><label for="char2Expression">Expression / Mood</label><select id="char2Expression" multiple></select></div>
+              <div class="field"><label for="char2Props">Hand Prop / Item</label><input id="char2Props" type="text" placeholder="Example: holding baby bottle, phone, bouquet"></div>
+              <div class="field"><label for="char2Notes">Extra Notes</label><input id="char2Notes" type="text" placeholder="Example: taller than character 1, protective energy"></div>
+            </div>
+          </div>
+
+          <div id="character3Card" class="field full" style="background:#0b1326;border:1px solid #2f3d67;border-radius:14px;padding:14px;display:none;">
+            <label style="font-size:16px;color:#fff;">Character 3 Add-On</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;">
+              <div class="field"><label for="char3Role">Role / Title</label><input id="char3Role" type="text" placeholder="Example: baby, child, daughter"></div>
+              <div class="field"><label for="char3Gender">Gender</label><select id="char3Gender"><option>Baby</option><option>Toddler</option><option>Female</option><option>Male</option><option>Nonbinary</option></select></div>
+              <div class="field"><label for="char3Ethnicity">Ethnicity / Features</label><select id="char3Ethnicity"></select></div>
+              <div class="field"><label for="char3SkinTone">Skin Tone</label><select id="char3SkinTone"></select></div>
+              <div class="field"><label for="char3HairStyle">Hair Style</label><input id="char3HairStyle" type="text" placeholder="Example: baby curls, puffs, fade"></div>
+              <div class="field"><label for="char3HairColor">Hair Color</label><select id="char3HairColor" multiple></select></div>
+              <div class="field"><label for="char3Outfit">Outfit</label><input id="char3Outfit" type="text" placeholder="Example: mini coordinated outfit"></div>
+              <div class="field"><label for="char3Expression">Expression / Mood</label><select id="char3Expression" multiple></select></div>
+              <div class="field"><label for="char3Props">Hand Prop / Item</label><input id="char3Props" type="text" placeholder="Example: plush toy, bottle"></div>
+              <div class="field"><label for="char3Notes">Extra Notes</label><input id="char3Notes" type="text" placeholder="Example: held by parent, centered in image"></div>
+            </div>
+          </div>
+
+          <div id="character4Card" class="field full" style="background:#0b1326;border:1px solid #2f3d67;border-radius:14px;padding:14px;display:none;">
+            <label style="font-size:16px;color:#fff;">Character 4 Add-On</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;">
+              <div class="field"><label for="char4Role">Role / Title</label><input id="char4Role" type="text" placeholder="Example: son, daughter, grandma"></div>
+              <div class="field"><label for="char4Gender">Gender</label><select id="char4Gender"><option>Female</option><option>Male</option><option>Nonbinary</option><option>Baby</option><option>Toddler</option></select></div>
+              <div class="field"><label for="char4Ethnicity">Ethnicity / Features</label><select id="char4Ethnicity"></select></div>
+              <div class="field"><label for="char4SkinTone">Skin Tone</label><select id="char4SkinTone"></select></div>
+              <div class="field"><label for="char4HairStyle">Hair Style</label><input id="char4HairStyle" type="text" placeholder="Example: curls, short hair, puffs"></div>
+              <div class="field"><label for="char4HairColor">Hair Color</label><select id="char4HairColor" multiple></select></div>
+              <div class="field"><label for="char4Outfit">Outfit</label><input id="char4Outfit" type="text" placeholder="Example: matching family fit"></div>
+              <div class="field"><label for="char4Expression">Expression / Mood</label><select id="char4Expression" multiple></select></div>
+              <div class="field"><label for="char4Props">Hand Prop / Item</label><input id="char4Props" type="text" placeholder="Example: flowers, toy"></div>
+              <div class="field"><label for="char4Notes">Extra Notes</label><input id="char4Notes" type="text" placeholder="Example: placed on the right side"></div>
+            </div>
+          </div>
+
+          <div class="field full" style="background:#0b1326;border:1px solid #2f3d67;border-radius:14px;padding:14px;">
+            <label style="font-size:16px;color:#fff;">Baby / Toddler Styling</label>
+            <div class="hint" style="margin-bottom:10px;">Use this when a baby or toddler is part of the scene, especially in family mode.</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="field"><label for="babyToddlerRole">Baby / Toddler Role</label><select id="babyToddlerRole"><option value="">None / Skip</option><option>Baby</option><option>Toddler</option><option>Flower girl</option><option>Ring bearer</option><option>Baby in arms</option><option>Toddler centered in scene</option></select></div>
+              <div class="field"><label for="babyToddlerHair">Baby / Toddler Hair</label><select id="babyToddlerHair" multiple></select></div>
+              <div class="field"><label for="babyToddlerOutfit">Baby / Toddler Outfit</label><select id="babyToddlerOutfit" multiple></select></div>
+              <div class="field"><label for="babyToddlerProp">Baby / Toddler Prop</label><select id="babyToddlerProp" multiple></select></div>
+              <div class="field"><label for="babyToddlerPose">Baby / Toddler Pose</label><select id="babyToddlerPose" multiple></select></div>
+              <div class="field"><label for="babyToddlerNotes">Baby / Toddler Notes</label><input id="babyToddlerNotes" type="text" placeholder="Example: toddler walking down aisle throwing petals"></div>
+            </div>
+          </div>
+
+          <div class="field full"><label for="representationFeatures">Visible Representation Features</label><select id="representationFeatures" multiple></select><div class="hint">Hold Ctrl on Windows or Command on Mac to pick more than one.</div></div>
+          <div class="field full"><label for="invisibleFeatures">Invisible / Neurodivergent / Cognitive Representation</label><select id="invisibleFeatures" multiple></select></div>
+          <div class="field full"><label for="assistiveDevices">Assistive Devices / Mobility / Communication Supports</label><select id="assistiveDevices" multiple></select></div>
+          <div class="field full"><label for="medicalDevices">Medical Devices / Adaptive Tech / Health Supports</label><select id="medicalDevices" multiple></select></div>
+          <div class="field full"><label for="customInclusion">Custom Inclusion Notes</label><textarea id="customInclusion" placeholder="Example: glossy baby hairs, large gold hoops, split-color curls, gradient toy-box backdrop"></textarea></div>
+          <div class="field full"><label for="extraDirection">Extra Creative Direction</label><input id="extraDirection" type="text" value="bold glam energy, glossy doll finish, polished Bratz-inspired attitude, luxury color pop"></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="primary" id="generateBtn" type="button">Generate Prompt</button>
+          <button class="gold" id="randomBtn" type="button">Smart Random</button>
+          <button class="ghost" id="saveBtn" type="button">Save Prompt</button>
+          <button class="ghost" id="copyBtn" type="button">Copy Prompt</button>
+          <button class="danger" id="clearSavedBtn" type="button">Clear Saved</button>
+        </div>
+        <div id="copyStatus" class="copy-status"></div>
+      </div>
+
+      <div class="panel section-spacer">
+        <h2>Saved Prompt Library</h2>
+        <div class="btn-row"><button class="ghost" id="exportBtn" type="button">Export Saved Prompts</button><button class="ghost" id="saveBuildBtn" type="button">Save Full Build</button><button class="primary" id="exportBuildsBtn" type="button">Export Full Builds</button></div>
+        <div id="savedBuilds" class="saved-list"></div>
+        <div id="savedList" class="saved-list"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>Prompt Preview</h2>
+        <div class="badge-row">
+          <span class="badge">40+ Scene Locations</span><span class="badge">40+ Women Shoe Types</span><span class="badge">Split Shoe Type</span><span class="badge">Split Shoe Brand</span><span class="badge">40+ Scene Categories</span><span class="badge">All Locations List</span><span class="badge">Event Story Mode</span><span class="badge">Multi-Character Mode</span><span class="badge">Character Title</span><span class="badge">Body Type</span><span class="badge">Expression + Mood</span><span class="badge">40+ Eyebrows</span><span class="badge">Hyper-Real Presets</span><span class="badge">Doll Face Proportions</span><span class="badge">Image-Inspired Presets</span>
+          <span class="badge">Bratz Doll Add-Ons</span>
+          <span class="badge">Split Scenes</span>
+          <span class="badge">Split Poses</span>
+          <span class="badge">Split Outfits</span>
+        </div>
+        <div id="promptOutput" class="promptbox">Your generated prompt will show here.</div>
+        <div class="tiny">Female preset section only shows when Female is selected. Male random stays male-safe.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const data = {
+  modes: ["Exaggerated Chibi","Glossy Bratz Doll","Ultra-Realistic Editorial","Glossy 3D Chibi","Luxury Fashion Doll","High-Fashion Illustration","Cinematic Portrait","Hyperreal Beauty Campaign","Editorial Streetwear","Luxury Fantasy Portrait","Soft Glam Studio","Bold Glam Editorial","Magazine Cover Style","Runway Campaign Style","Y2K Pop Glam","Anime Glam Hybrid","Semi-Realistic Stylized","Digital Dollhouse Glam","Afrofuturist Editorial","Neon Dream Portrait","Cosmic Fantasy Glam","Photo-Real Campaign","3D Cartoon Luxury","Designer Lookbook Style","Glossy Toybox Character","Streetwear Poster Style","Beauty Ad Style","Chrome Glam Illustration","Surreal Double Exposure","Soft Airbrush Illustration","Graphic Novel Glam","Music Video Visual","Luxury Billboard Style","Couture Fantasy Illustration","Celebrity Paparazzi Glam","Polished Brand Mascot","Retro Glam Illustration","Editorial Monochrome Style","High-Contrast Fashion Poster","Dreamy Ethereal Portrait","Bold Pop Art Glam","Bratz-Inspired Glam","Collector Doll Packaging Style"],
+  characterPresets: ["Golden ombre curl hoodie doll","BOSS pink sweatsuit doll","Sleek black ponytail leather doll","Platinum denim glam doll","Mint fuzzy bunny doll","Green graffiti curl doll","Split-color bob doll","Yellow varsity doll","Blunt bang ponytail doll","Filipina graffiti doll","Hyper-real messy top knot glam","Hyper-real sleek side-part inches","Hyper-real honey blonde body wave","Hyper-real classic silk press","Hyper-real braided side-part beauty","Hyper-real gold veil bridal glam","Hyper-real neon braid glam","Hyper-real middle-part deep wave","Hyper-real side-swept curly glam","Hyper-real soft wave minimal glam"],
+  ethnicities: ["Black / African American","Latina / Hispanic","Asian","South Asian","Middle Eastern","Mixed Heritage","Indigenous","East Asian","Persian","Filipina","Caribbean","Afro-Latina"],
+  skinTones: ["Porcelain","Ivory","Fair Beige","Fair Neutral","Fair Rose","Light Ivory","Light Beige","Light Neutral","Light Warm","Cream","Vanilla","Soft Peach","Soft Tan","Golden Beige","Warm Beige","Honey Glow","Honey Beige","Golden Honey","Golden Brown","Caramel Beige","Caramel","Soft Caramel","Warm Caramel","Amber Tan","Warm Tan","Tan Neutral","Bronze Glow","Sun Bronze","Toffee","Cinnamon","Mocha","Rich Tan","Chestnut","Warm Brown","Golden Brown Deep","Deep Bronze","Deep Brown","Espresso","Cocoa","Rich Cocoa","Mahogany","Deep Mahogany","Walnut","Truffle","Dark Mocha","Ebony Brown","Ebony Velvet","Rich Ebony"],
+  hairColors: ["Jet Black","Blue Black","Natural Black","Soft Black","Espresso Brown","Dark Mocha","Dark Brown","Chocolate Brown","Cocoa Brown","Chestnut Brown","Walnut Brown","Caramel Brown","Toffee Brown","Honey Brown","Golden Brown","Ash Brown","Mushroom Brown","Bronde","Dirty Blonde","Honey Blonde","Golden Blonde","Beige Blonde","Ash Blonde","Icy Blonde","Platinum Blonde","Champagne Blonde","Strawberry Blonde","Rose Gold Blonde","Copper","Burnt Copper","Ginger Spice","Auburn","Cinnamon Red","Cherry Red","Wine Red","Burgundy","Mahogany","Plum","Violet","Lavender","Pastel Pink","Hot Pink","Teal","Emerald Green","Forest Green","Aqua Blue","Sky Blue","Royal Blue","Midnight Blue","Silver","Silver Lilac","Smoke Gray","White Blonde","Color Melt Rainbow","Black to Blonde Ombre","Dark Root Platinum","Black with Teal Streaks","Burgundy Plum Blend","Honey Blonde Face Frame","Two-Tone Split Black and Blonde","Golden Curl Ombre","Black with Emerald Sheen","Chocolate to Caramel Ombre","Blue Black with Neon Green Tint"],
+  eyes: ["Dark Brown","Rich Brown","Chocolate Brown","Espresso Brown","Warm Brown","Honey Brown","Amber Brown","Hazel","Warm Hazel","Golden Hazel","Green Hazel","Gray Hazel","Light Brown","Chestnut","Caramel Eyes","Golden Amber","Amber","Light Amber","Topaz","Whiskey","Cognac","Green","Emerald Green","Forest Green","Olive Green","Mint Green","Blue Green","Aqua","Turquoise","Teal","Blue","Ice Blue","Sky Blue","Steel Blue","Sapphire Blue","Navy Blue Eyes","Gray","Silver Gray","Smoke Gray","Violet","Lavender","Amethyst","Pink-Tinted Fantasy","Red Fantasy","Gold Fantasy","Heterochromia Blue-Brown","Heterochromia Green-Brown","Heterochromia Gray-Blue"],
+  bodyTypes: ["Petite build","Slim build","Soft slim build","Athletic build","Curvy build","Plus-size build","Thick build","Hourglass build","Pear-shaped build","Broad-shouldered build","Lean toned build","Muscular build","Soft body build","Statuesque build","Compact frame","Tall and lean","Short and curvy","Mid-size build","Full-figured build","Modelesque build","Voluptuous build","Strong athletic build","Soft hourglass build","Wide-hipped build","Long-legged build","Balanced build","Snatched waist build","Thick thighs build","Graceful frame","Power build"],
+  heightVibes: ["Short","Petite height","Average height","Tall","Statuesque","Leggy","Compact height","Model tall","Short and cute","Tall and commanding","Balanced height","Towering glam"],
+  ageVibes: ["Teen-inspired doll vibe","Young adult","20s glam vibe","30s boss vibe","40s luxury vibe","Mature glam vibe","Fresh youthful vibe","Grown and polished","Soft youthful energy","Seasoned elegance"],
+  expressionMoods: ["Soft smile","Confident smirk","Pouty lips","Mean mug","Joyful laugh","Neutral face","Flirty stare","Fierce expression","Dreamy gaze","Bossed-up energy","Playful attitude","Mysterious look","Wide-eyed doll stare","Sultry expression","Calm confidence","Happy glow","Sassy expression","Serious editorial face","Cute pout","Power look","Side-eye glam","Bold confidence","Sweet smile","Unbothered face","Luxury calm"],
+  handProps: ["No hand prop","Phone","Luxury handbag","Martini glass","Coffee cup","Wine glass","Microphone","Bouquet","Shopping bags","Laptop","Camera","Mini fan","Passport","Boarding pass","Notebook","Magazine","Lip gloss","Perfume bottle","Designer box","Key fob","Selfie stick","Headphones","Sunglasses in hand","Leash","Crown","Magic wand","Cocktail shaker","Clutch bag","Rose stem","Lollipop","Gift bag","Tablet","Paint brush","Game controller","Umbrella","Ice cream cone","Money fan","Chess piece","Record sleeve","Balloon string"],
+  weatherAtmospheres: ["Sunny","Golden hour","Rainy","Foggy","Snowy","Windy","Cloudy","Stormy sky","Neon haze","Smoky air","Dream haze","Soft mist","Backlit dust glow","Sparkle particles","Butterfly swirl","Confetti air","Petal shower","Moonlit glow","Sun flare","After-rain shine","Humid summer glow","Crisp winter air","Cotton candy sky","Moody overcast","Electric storm vibe","Heatwave shimmer","Candlelit warmth","Blue-hour glow","Sunset gradient sky","Night city glow"],
+  colorPalettes: ["Pink + Gold","Black + Gold","Black + Silver","Royal Blue + Gold","Sage + Cream","Emerald + Gold","Red + Black","White + Champagne","Blush Pink + White","Lavender + Silver","Chocolate + Nude","Denim + Gold","Neon Green + Black","Hot Pink + Red","Peach + Cream","Teal + Silver","Mocha + Beige","Burgundy + Gold","All White Luxe","Monochrome Black","Yellow + Green","Rose Gold + Nude","Sky Blue + White","Purple + Gold","Orange + Brown","Pastel Rainbow","Family coordinated neutrals","Galentine pink palette","Wedding whites and florals","Jewel-tone glam"],
+  framingCrops: ["Headshot","Beauty close-up","Shoulders up","Bust shot","Waist up","Hip up","Knees up","Three-quarter body","Full body","Wide full body","Wide group shot","Editorial crop","Portrait crop","Centered symmetrical crop","Cinematic wide crop"],
+  babyToddlerHairOptions: ["None / Skip","Soft baby curls","Tiny afro puffs","Mini ponytails","Toddler braids","Tiny top knot","Short soft curls","Curly puff ponytail","Baby waves","Mini buns","Little cornrows","Soft side curls","Toddler twist style","Flower crown hair","Tiny silk press look"],
+  babyToddlerOutfitOptions: ["None / Skip","Flower girl dress","Mini tuxedo","Tiny suit set","Coordinated family outfit","Tulle dress","Romper outfit","Tiny denim set","Mini hoodie set","Toddler gown","Ring bearer suit","Pastel party outfit","Baby overalls","Tiny streetwear fit","Luxury baby knit set","Mini wedding look"],
+  babyToddlerPropOptions: ["None / Skip","Flower basket","Petal basket","Pacifier","Stuffed animal","Baby bottle","Mini bouquet","Toy car","Ribbon wand","Balloon","Blanket","Tiny purse","Mini crown","Ring pillow","Sippy cup"],
+  babyToddlerPoseOptions: ["None / Skip","Being held by parent","Standing centered","Walking forward","Throwing flower petals","Looking up smiling","Seated on floor","Holding bouquet","Holding adult hand","Toddler runway walk","Candid laugh","Looking at camera","Seated in stroller","Playing with prop","Dancing toddler pose"],
+  femaleHair: ["Knotless Braids","Boho Knotless Braids","Goddess Braids","Box Braids","Jumbo Braids","Cornrows","Feed-In Braids","Fulani Braids","Lemonade Braids","French Curl Braids","Butterfly Locs","Soft Locs","Faux Locs","Loose Curls","Defined Curls","Waterfall Braid","Silk Press","Middle Part Bob","Blunt Bob","Curly Bob","Pixie Cut","Voluminous Afro","Half-Up Half-Down","High Ponytail","Sleek Low Ponytail","Messy Bun","Sleek Bun","Top Knot","Finger Waves","Vintage Waves","Body Wave Install","Deep Wave Install","Hollywood Curls","Crimped Waves","Glam Space Buns","Bantu Knots","Side Part Curls","Straight Bone Sleek","Layered Blowout","Long Romantic Waves","Curly High Puff","Afro Puffs","Crown Braid","Braided Ponytail","Bubble Ponytail","Wet Look Waves","Shag Cut","Textured Lob","Long Spiral Curls","Flipped Ends Silk Press","Big ombre spiral curls","Long side-part glam waves","Extra-long high ponytail with swoop","Blunt bang ponytail","Split-color curly bob","Short side-swept doll bob","Voluminous highlighted doll curls","Teal-streak side part waves","Bunny-hoodie doll curls","Big ringlet halo curls","Shoulder-length fluffy doll curls","Soft curl blowout with baby hairs","Half-black half-blonde curls","Snatched sleek center-part inches","Curly bob with deep side part","High puff with blonde tips","Sculpted baby-hair ponytail","Long silky doll hair","Crimped Bratz waves","Soft-glam pageant curls","Messy top knot with wispy bangs","Ultra-sleek side-part silk press","13x4 honey blonde body waves","Chest-length deep wave middle part","Long side-part wet waves","Classic straight middle-part inches","Soft side-swept natural curls","Precision braid side part","Long soft luxe body curls","Golden bridal veil hairstyle","Twin braids with center part","Waist-length beach waves","Fluffy layered blowout","Curly side-part volume hair","Airy romantic wave install","Sleek blunt middle part lob","Soft barrel curl glam","Textured messy updo","Loose bridal tendril updo","Natural deep wave install"],
+  maleHair: ["Taper Fade","Low Taper Fade","Mid Fade","High Fade","Burst Fade","Drop Fade","Skin Fade","Temple Fade","Buzz Cut","Line Up Cut","Caesar Cut","Textured Crop","French Crop","Messy Textured Crop","Crew Cut","Short Curls","Curly Top Fade","Twist Top Fade","Short Twists","Starter Locs","Freeform Locs","Short Loc Ponytail","Wave Cut","360 Waves","High Top Fade","Flat Top","Pompadour Fade","Slick Back Undercut","Comb Over Fade","Side Part Cut","Bro Flow","Modern Mullet","Edgar Cut","Faux Hawk","Spiky Crop","Coil Twist Top","Afro Taper","Mini Fro","Short Dread Fade","Layered Medium Cut","Barber Fresh Crop","Clean Bald Fade","Short Mohawk Fade","Wavy Top Fade","Sharp Undercut","Classic Gentleman Cut","Tapered Loc Hawk","Curly Fringe Fade"],
+  neutralHair: ["Soft Locs","Curly Bob","Layered Waves","Textured Crop","Buzz Cut","Shoulder-Length Curls","Braided Ponytail","Mini Fro","Sleek Bun","Defined Curls","Short Twists","Wavy Top"],
+  femaleMakeup: ["Soft Glam","Bold Glam","Natural Beat","Full Beat","Bronzed Goddess Glam","Y2K Frosted Glam","Smokey Face Glam","Glossy Nude Glam","Classic Red Carpet Glam","Cut Crease Face Beat","No-Makeup Makeup","Soft Matte Beat","Glass Skin Glam","Blinding Highlight Glam","Champagne Glow Makeup","Icy Silver Face Glam","Graphic Liner Base Glam","Soft Peach Blush Beat","Cherry Blush Glam","Draped Blush Editorial","Snatched Contour Glam","Soft Sculpt Contour","Nose Contour Precision","Freckled Beauty Mark Glam","Single Beauty Mark Accent","Monochrome Pink Glam","Golden Goddess Highlight","Editorial Blush Across Nose","Airbrushed Doll Skin","Velvet Matte Skin","Luminous Skin Finish","Underpainting Contour","Sun-Kissed Bronzer Beat","Cool-Tone Sculpt Glam","Warm Honey Glow Beat","Soft Focus Filter Glam","Baby Skin Beat","Editorial Complexion Glam","Cloud Skin Glam","High-Definition Face Beat","Lit-From-Within Glow","Luxury Campaign Makeup","Bratz doll glam","Glossy doll face beat","Big-eye glam base","Golden doll glow","Snatched doll contour"],
+  femaleEyeshadow: ["Soft Brown Blend","Classic Smokey Eye","Bronze Smokey Eye","Sunset Eyeshadow","Rose Gold Shimmer","Champagne Wash Lid","Icy Silver Lid","Blue Smokey Eye","Purple Haze Eyeshadow","Emerald Cut Crease","Graphic Cut Crease","Halo Eye Glam","Foiled Gold Lid","Copper Flame Eyeshadow","Mauve Matte Blend","Pink Glitter Lid","Galaxy Glitter Eyes","Rhinestone Lid Accent","Inner Corner Crystal Pop","White Waterline Brighten","Colored Liner Pop","Double Wing Eyeliner","Floating Crease Liner","Lower Lash Smokey Detail","Graphic Underliner","Black Cherry Smokey Eye","Soft Peach Lid","Olive Shimmer Eye","Teal Editorial Eye","Lilac Dream Eyeshadow","Cobalt Wing Eye","Mermaid Aqua Lid","Monochrome Plum Eye","Soft Neutral Bridal Eye","Fox Eye Shadow Lift","Siren Eye Shadow Shape","Sparkle Topper Eye","Diffused Matte Cat Eye","Diamond Dust Lid","Editorial Neon Eye","Burnt Orange Blend","Chocolate Smokey Eye","Gold glitter cat eye","Neon green glam lid","Hot pink doll lid","Bronze halo with glitter","Gold inner-corner spotlight","Teal cut crease glam","Berry metallic lid","Black and gold editorial eye"],
+  femaleEyebrows: ["Soft natural brows","Fluffy laminated brows","Sharp arched brows","High dramatic arch brows","Straight soft brows","Clean sculpted brows","Ombre powder brows","Microbladed effect brows","Bold glam brows","Thin Y2K brows","Medium soft arch brows","Feathered editorial brows","Extra defined tail brows","Short tail brows","Long tail brows","Soft gradient brows","Bratz doll brows","Rounded soft brows","Lifted fox-eye brows","Siren brow shape","Soft angled brows","Ultra snatched brows","Natural sparse brows","Full thick brows","Soft brushed-up brows","Glossy brow gel brows","Clean center-start brows","Dark espresso brows","Warm brown brows","Jet black brows","Taupe soft brows","Bleached editorial brows","Burgundy tinted brows","Auburn brows","Honey brown brows","Chocolate sculpted brows","Baby soft brows","Cloud brow shape","Signature influencer brows","Luxury campaign brows"],
+  femaleLipCombos: ["Nude Gloss Combo","Brown Liner Nude Lip","Deep Brown Liner Peach Gloss","Mauve Lip Combo","Pink Nude Gloss Combo","Chocolate Liner Caramel Lip","Cherry Cola Lip Combo","Dark Cherry Lip Combo","Classic Red Lip","Blue Red Satin Lip","Wine Lip Combo","Berry Gloss Lip","Ombré Nude Lip","Ombré Brown Lip","Gloss Bomb Lips","Vinyl Red Lips","Overlined Nude Lips","Rosewood Lip Combo","Terracotta Lip Combo","Cocoa Gloss Combo","Soft Peach Lip Combo","Toffee Nude Lip","Mocha Lip Combo","Icy Pink Gloss Lip","Frosted Y2K Lip","Glass Clear Gloss Lip","Candy Pink Lip Combo","Coral Pop Lip","Burnt Cinnamon Lip","Brick Red Lip Combo","Black Cherry Gloss","Honey Beige Nude Lip","Espresso Liner Gloss Combo","Mink Nude Lip","Plum Wine Lip","Dusty Rose Combo","Warm Chestnut Lip","Champagne Gloss Topper","Golden Glitter Lip Accent","Hot Cocoa Lip Combo","Latte Nude Combo","Signature Glam Lined Lip","Pouty nude doll lips","Caramel gloss pout","Pink frosted doll lips","Honey nude gloss combo","Warm brown overlined pout"],
+  femaleFaceDetails: ["Snatched contour and soft peach blush","Cream bronzer with champagne highlight","Airbrushed contour and doll blush","Soft sculpt contour with golden highlight","Editorial draped blush and nose highlight","Warm bronzed contour with blush veil","Cool-tone contour and icy highlight","Blinding cheekbone highlight with soft contour","Cherry blush across cheeks and nose","Sun-kissed bronzer with glossed highlight","High cheek contour with luminous glow","Underpainting contour with diffused blush","Velvet matte contour with satin highlight","Soft-focus blush and nose contour","Monochrome pink blush and pearl highlight","Toasted caramel contour and honey glow","Soft cocoa contour with rose blush","Lifted blush placement with temple highlight","Bronzed goddess sculpt and body glow","Red carpet highlight and soft flush","Editorial contour map with bright under-eyes","Cloud skin blush and subtle contour","Golden goddess cheek pop","Glass skin highlight with minimal contour","Warm terracotta blush with sculpted jawline","Nose blush and cute flushed cheeks","Latte contour with champagne beam","Soft mauve blush and candlelit highlight","Peachy sculpt with inner-glow sheen","Soft blush draping and lifted highlight","Cool blush contour fusion","Diamond dust highlight across cheeks","Rose gold highlight and soft contour","Cinnamon bronzer with glossy cheek glow","Baby pink blush with fairy highlight","Chocolate contour with amber highlight","Sunkissed freckles and golden cheeks","Soft lit-from-within complexion","High-definition glam sculpt","Snatched jaw contour with blush tap","Editorial blush veil with halo highlight","Luxury campaign face sculpt","Tiny beauty mark under eye","Doll nose contour and glossy highlight","Extra bright under-eye glam","Freckles across nose bridge","Airbrush cheek pop"],
+  femaleDollFace: ["Oversized almond eyes and plush lips","Extra oversized doe eyes with tiny nose","Big glossy eyes with fuller cheeks","Collector doll proportions","Tiny nose and pouty plush lips","Wide-set doll eyes with baby cheeks","Bratz-style almond eyes and sculpted pout","Large cat-eye doll proportions","Soft cherub cheeks with oversized eyes","Mini nose with overlined doll pout","Ultra doll eyes with lifted cheek shape","Playful wide-eye glam proportions","Rounded doll eyes with plush lower lip","High-fashion doll face proportions","Big iris doll stare with glossy pout","Sweet doll cheeks and tiny chin","Editorial doll proportions with soft jaw","Cartoon-luxe doll proportions","Snatched doll face with full pout","Cute button nose and oversized eyes","Wide almond eye doll finish","Tiny nose bridge with juicy lips","Full cheekbone doll proportions","Princess doll face proportions","Soft baby-face glam proportions","Long lash doll proportions","Cinematic doll face proportions","Luxury toy-box face proportions","Plush pout and glossy cheek doll look","High-glam oversized eye proportions","Soft heart-shaped doll face","Big-eyed fashion doll proportions","Cute doll nose and pillowy lips","Dramatic Bratz doll proportions","Polished sticker-sheet doll face","Full lower lip doll glam","Glossy-eyed doll fantasy","Sculpted mini nose and plush mouth","Wide-eyed pastel doll face","Branded character doll proportions"],
+  femaleBabyHair: ["Soft natural baby hairs","Sleek swooped edges","Extra glossy sculpted edges","Dramatic laid baby hairs","Precision swirl edges","Minimal clean edges","Temple swoop baby hairs","Curled forehead tendrils","Bold looped baby hairs","Sharp razor baby hairs","Luxury editorial baby hairs","Soft kiss-curl edges","Deep side swoop edges","Heart-shaped edge design","Wave pattern laid edges","Ultra snatched edges","Tiny forehead curls","Glossy edge control finish","Signature doll baby hairs","Extra detailed swirl edges"],
+  femaleLashes: ["Natural Wispy Lashes","Classic Wispy Lashes","Soft Flutter Lashes","Babydoll Lashes","Cat Eye Wispy Lashes","Doll Eye Lashes","Feathered Lashes","Angel Wispy Lashes","Kim K Style Lashes","Light Volume Lashes","Medium Volume Lashes","Full Volume Lashes","Mega Volume Lashes","Textured Volume Lashes","Hybrid Lash Set","Natural Hybrid Lashes","Open Eye Lashes","Fox Eye Lashes","Siren Eye Lashes","Anime Doll Lashes","Spiky Wispy Lashes","Crisscross Glam Lashes","Separated Cluster Lashes","Fluffy Mink Style Lashes","Luxury Faux Mink Lashes","Curled Glam Lashes","Soft Glam Strip Lashes","Red Carpet Lashes","Long Tapered Lashes","Short Elegant Lashes","Outer Corner Flare Lashes","Rounded Doll Lashes","Dense Glam Lashes","Editorial Spiky Lashes","Wet Look Lashes","Classic Curl Lashes","D Curl Drama Lashes","CC Curl Lashes","B Curl Soft Lashes","Bottom Lash Accent","Butterfly Lash Look","Bratz-Inspired Lashes","3D Volume Lashes","5D Glam Lashes","False Lash Effect Extensions","Soft Cat Eye Extensions","Bold Cat Eye Extensions","Signature Glam Lashes","Mega doll lashes","Gold spotlight doll lashes"],
+  femaleNailShapes: ["Short Round","Short Oval","Short Square","Soft Square","Medium Square","Long Square","Short Coffin","Medium Coffin","XL Coffin","Short Almond","Medium Almond","Long Almond","Stiletto","Soft Stiletto","Ballerina","Lipstick Shape","Flare Nails","Edge Nails","Mountain Peak","Squoval","Oval","Rounded Almond","Slim Coffin","Duck Nails","Extra Long Square"],
+  femaleNailDesigns: ["Glossy Nude","French Tip Classic","French Tip Deep Smile Line","V-Cut French","Chrome Silver","Chrome Gold","Pearl Chrome","Rose Gold Chrome","Milk Bath","Glazed Donut","Diamond Dust","Rhinestone Accent","Full Bling Nail","Cuticle Crystal","Butterfly Crystal","Ombre Nude","Pink and White French","3D Flower Art","Glass Nails","Jelly Nails","Cat Eye Magnetic","Velvet Magnetic","Aura Nails","Marble Luxe","Designer Monogram","Money Green","Royal Blue Iced","Black Gloss","Burgundy Wine","Cherry Cola","Tortoise Shell","Sugar Glitter","Drip Art","Celestial Moon","Heart Gem","Snake Print","Cow Print Glam","Flame Tips","Crown Jewel","Pearl Tips","Hot Pink Barbie","Mocha Latte","Espresso Swirl","Icy White Bling","Neon Edge","Crystal French","Holographic Mirror","Rose Quartz Marble","Gilded Foil","Luxury Charm Nails"],
+  maleGrooming: ["Clean shave","Short boxed beard","Goatee","Anchored beard","Heavy stubble","Trimmed mustache","Beard fade","Sharp lined beard","Minimal stubble","No facial hair"],
+  femaleAccessories: ["Diamond-crusted city name anklet","Diamond banner anklet","Iced-out statement anklet","Anklet with floating initials","Diamond heel chain","Crystal ear cuffs","Diamond crusted sunglasses","Mirror reflection visor sunglasses","Rose gold mirrored cat-eye sunglasses","Chrome shield sunglasses with city reflection","Oversized rhinestone sunglasses","Holographic mirror lens sunglasses","Diamond fringe sunglasses","Butterfly gem sunglasses","Heart-cut crystal sunglasses","Luxury watch","Bangle stack","Layered gold chains","Cocktail ring set","Charm belt","Waist beads","Designer handbag","Rhinestone clutch","Thigh jewelry garter","Crystal body chain","Pearl body drape","Diamond belly ring","Gemstone nose cuff","Celestial crown clip","Mini tiara headband","Glitter phone charm strap","Luxury key fob charm","Designer passport holder","Crystal microphone prop","Mini jeweled fan","Rose bouquet wrapped in rhinestones","Sparkle-tipped magic wand","Diamond leash with teacup poodle","Jeweled Persian cat carrier","Pink feathered mini dog","White pomeranian with crystal collar","Tiny black puppy in designer sweater","Luxury dove perched nearby","Micro pig with pearl harness","Chrome robotic butterfly swarm","Floating hologram purse","Crystal shoulder bird","Diamond-studded headphones","Rhinestone manicure ring guards","Large gold hoop earrings","Layered gold medallions","Doll nose ring","Belly piercing","Extra-large bamboo hoops","Gold heart pendant","Stacked charm necklaces","Yellow boa constrictor","Horse companion","Elephant companion"],
+  maleAccessories: ["Diamond crusted sunglasses","Mirror reflection aviator sunglasses","Chrome shield sunglasses with skyline reflection","Luxury watch","Cuban link chain","Rope chain","Chunky ring set","Minimal signet ring","Designer backpack","Tech messenger bag","Bracelet stack","Snapback hat","Pendant necklace","Crossbody bag","Diamond lapel pin","Iced tie clip","Diamond collar pin","Luxury pocket square chain","Crystal cufflinks","Custom grill case","Rose gold lighter prop","Designer duffel bag","Luxury car key fob","Chrome cane with gem handle","Diamond ear stud set","Stacked ear cuffs","Signet pinky ring","Leather glove with rings","Diamond dog tag","Sculptural shoulder brooch","Mini falcon perch accessory","Black panther cub on leash","French bulldog with jeweled harness","White tiger cub companion","Luxury raven shoulder perch","Chrome robotic wolf pup","Mini drone halo accessory","Hologram playing cards","Crystal chess piece prop","Diamond flask","Luxury headphones","Futuristic visor shades","Gilded umbrella cane","Jeweled boxing gloves prop","Roll of blueprint plans","Cigar case with gemstones","Diamond knuckle ring set","Floating neon butterflies","Yellow boa constrictor","Horse companion","Elephant companion"],
+  neutralAccessories: ["Diamond crusted sunglasses","Mirror reflection sunglasses","Luxury watch","Layered chain","Designer backpack","Oversized sunglasses","Crossbody bag","Bracelet stack","Pendant necklace","Statement earrings","Crystal ear cuffs","Iced anklet","Diamond banner anklet","Holographic visor shades","Butterfly gem sunglasses","Chrome shield sunglasses","Diamond headphones","Mini jeweled fan","Floating hologram purse","Designer passport holder","Luxury key fob charm","Crystal body chain","Pearl body drape","Celestial crown clip","Mini tiara headband","Diamond dog tag","Gemstone nose cuff","Sparkle tipped wand","Diamond leash with teacup poodle","White pomeranian with crystal collar","French bulldog with jeweled harness","Luxury raven shoulder perch","Chrome robotic butterfly swarm","Mini drone halo accessory","Hologram playing cards","Crystal chess piece prop","Rose bouquet wrapped in rhinestones","Jeweled Persian cat carrier","Micro pig with pearl harness","Floating neon butterflies","Luxury dove perched nearby","Diamond lapel pin","Gilded umbrella cane","Sculptural shoulder brooch","Yellow boa constrictor","Horse companion","Elephant companion"],
+  femaleOutfitTops: ["Corset top","Crystal corset","Off-shoulder glam top","Silk blouse","Bodysuit","Rhinestone bodysuit","Halter crop top","Feather trim top","Luxury blazer","Designer blazer","Cropped faux fur jacket","Fitted turtleneck","Denim jacket","Bomber jacket","Leather moto jacket","Satin button-up","Mesh top","Sequined top","One-shoulder top","Wrap blouse","Tube top","Peplum top","Structured vest top","Sheer crystal blouse","Chain detail top","Graphic glam tee","Monogram knit top","Velvet corset","Cutout top","Statement shoulder blazer","Longline coat dress top styling","Glitter cardigan","Lace bodysuit","Crystal fringe top","Puffer jacket","Cape blazer","Denim corset","Satin camisole","Luxury hoodie","Asymmetric top","Pearl trim cardigan","Sequin blazer","Faux leather top","Crystal harness top","Festival glam top","Off-shoulder BOSS sweatshirt","Cropped hoodie","Fuzzy bunny hoodie","Short-sleeve raglan crop tee","Leather zip crop jacket","Oversized sweatshirt off one shoulder","Graffiti crop top","Sporty varsity crop top","Glossy doll hoodie","Ripped denim jacket top","Neon green street crop top"],
+  femaleOutfitBottoms: ["Mini skirt","Rhinestone mini skirt","Pencil skirt","Pleated skirt","High-slit skirt","Mermaid skirt","Bodycon skirt","Cargo pants","Leather pants","Wide-leg trousers","Tailored pants","Flare pants","Parachute pants","Jeans","Distressed jeans","High-waist shorts","Rhinestone shorts","Satin trousers","Sequin pants","Fitted leggings","Leather shorts","Denim shorts","Maxi skirt","Midi skirt","Crystal fringe skirt","Faux leather skirt","Bell-bottom pants","Joggers","Cargo skirt","Wrap skirt","Stacked pants","Printed trousers","Monogram leggings","Feather trim skirt","Silk shorts","Cutout pants","Straight-leg jeans","Palazzo pants","Crystal mesh skirt","Hot pants","Split hem trousers","Velvet pants","Matching joggers","Cutout joggers","High-waist ripped jeans","Leather belted pants","Pink sweatpants","Black moto pants","Camo pants","Streetwear stacked joggers","Denim patchwork jeans"],
+  maleOutfitTops: ["Designer tracksuit top","Bomber jacket","Luxury tailored blazer","Denim jacket","Streetwear layered jacket","Button-up shirt","Cargo vest","Fitted turtleneck","Varsity jacket","Monochrome hoodie","Leather jacket","Overshirt","Classic blazer","Utility jacket","Designer knit top","Puffer jacket","Longline coat","Short-sleeve knit polo","Open collar shirt","Athletic zip jacket","Techwear shell jacket","Motorcycle jacket","Rugby shirt","Henley shirt","Graphic luxury tee","Mesh jersey top","Monogram sweatshirt","Zip mock-neck top","Double-breasted blazer","Tactical vest","Chrome detail jacket","Plaid overshirt","Sleeveless muscle top","Luxury cardigan","Embroidered shirt","Denim overshirt","Cashmere sweater","Studded jacket","Silk camp shirt","Track jacket","Cropped bomber","Layered flannel","Quilted jacket","Statement trench","Rhinestone lapel blazer"],
+  maleOutfitBottoms: ["Cargo pants","Tailored trousers","Jeans","Distressed jeans","Stacked jeans","Leather pants","Parachute pants","Joggers","Slim-fit trousers","Wide-leg trousers","Athletic pants","Techwear pants","Shorts","Tailored shorts","Denim shorts","Pleated trousers","Straight-leg pants","Track pants","Cuffed joggers","Utility cargos","Black denim","Cream trousers","Pinstripe pants","Monochrome slacks","Flare trousers","Relaxed fit jeans","Moto pants","Layered shorts over leggings","Cropped trousers","Tapered pants","Combat pants","Carpenter jeans","Satin pants","Ribbed knit pants","Textured trousers","Velvet pants","Plaid trousers","Statement print pants","Drop-crotch pants","Slim cargo pants","Stacked leather pants","Athleisure shorts"],
+  neutralOutfitTops: ["Editorial blazer","Streetwear layered jacket","Designer matching set top","Luxury blazer","Cropped jacket","Monochrome fashion top","Denim jacket","Mesh top","Structured vest","Silk shirt","Bomber jacket","Luxury hoodie","Asymmetric top","Longline coat","Techwear shell","Cashmere sweater","Statement blazer","Open collar shirt"],
+  neutralOutfitBottoms: ["Tailored trousers","Cargo pants","Relaxed pants","Jeans","Stacked pants","Shorts","Parachute pants","Monochrome slacks","Maxi skirt","Midi skirt","Wrap skirt","Palazzo pants","Leather pants","Joggers","Pleated trousers","Straight-leg denim","Textured trousers","Cutout pants"],
+  femaleShoeTypes: ["Stiletto heels","Platform heels","Crystal platform heels","Rhinestone pumps","Strappy heels","Clear heels","Lace-up heels","Thigh-high boots","Knee-high boots","Metallic heels","Pointed pumps","Wedge heels","Chunky heels","Mule heels","Slingback heels","Ankle strap heels","Combat boots","Platform combat boots","Chunky sneakers","Platform sneakers","Slip-on sneakers","Glitter sneakers","Wedge sneakers","Fur slides","Strappy sandals","Crystal sandals","Gladiator sandals","Flip flops","Beach sandals","Fashion clogs","Fur boots","Snow boots","Cowboy boots","Western glam boots","Sparkly boots","Runway heels","Peep-toe heels","Sock boots","Open-toe mules","Studded sandals","Patent pumps","Mesh heels","Feather heels","Bow heels","Caged heels","Butterfly heels","Jeweled kitten heels","Stiletto boots","Over-the-knee boots","Lace-up sandals","Espadrille wedges","Luxury slides","Pillow slides","Denim heels","Perspex heels","Gemstone sandals","Rodeo glam boots","Holographic heels","Velvet pumps","Crystal sneakers"],
+  femaleShoeBrands: ["Christian Louboutin","Jimmy Choo","Manolo Blahnik","Gucci","Prada","Valentino","Versace","Dolce & Gabbana","Saint Laurent","Balenciaga","Louis Vuitton","Chanel","Dior","Fendi","Amina Muaddi","Mach & Mach","Steve Madden","Jessica Simpson","Aldo","Nine West","Nike","Jordan","Adidas","Puma","New Balance","Alexander McQueen","YSL-inspired luxury","Designer boutique brand","No visible logo","Custom glam brand"],
+  maleShoeTypes: ["Nike Air Force 1 style sneakers","Nike Dunks style sneakers","Air Max style sneakers","Jordan 1 style sneakers","Jordan 3 style sneakers","Jordan 4 style sneakers","Jordan 11 style sneakers","Yeezy-style sneakers","Designer sneakers","Chunky sneakers","Luxury trainers","Running sneakers","Basketball sneakers","High-top sneakers","Low-top sneakers","Slip-on sneakers","Skate shoes","Streetwear sneakers","Techwear sneakers","Combat boots","Leather boots","Chelsea boots","Designer boots","Hiking boots","Work boots","Tactical boots","Loafers","Designer loafers","Penny loafers","Driving loafers","Oxford shoes","Dress shoes","Monk strap shoes","Suede shoes","Velvet loafers","Slides","Designer slides","Beach sandals","Luxury sandals","Moto boots","Sock sneakers","Patent dress shoes"],
+  maleShoeBrands: ["Nike","Jordan","Adidas","Yeezy","Puma","New Balance","Converse","Vans","Balenciaga","Gucci","Louis Vuitton","Prada","Christian Louboutin","Alexander McQueen","Common Projects","Bottega Veneta","Tom Ford","Ferragamo","Cole Haan","Steve Madden","Timberland","Dr. Martens","Saint Laurent","Dior","Amiri","Off-White","Designer boutique brand","No visible logo","Custom luxury label","Maison Margiela"],
+  neutralShoeTypes: ["Designer sneakers","Chunky sneakers","Platform sneakers","Slip-on sneakers","Combat boots","Chelsea boots","Loafers","Slides","Strappy sandals","Luxury sandals","Running sneakers","Streetwear sneakers","Techwear sneakers","Oxford shoes","Beach sandals","Western boots"],
+  neutralShoeBrands: ["Nike","Adidas","Jordan","New Balance","Gucci","Prada","Balenciaga","Louis Vuitton","Converse","Vans","No visible logo","Designer boutique brand"],
+  femalePoseBases: ["Standing pose","Walking pose","Seated pose","Runway stance","Leaning pose","Over-the-shoulder stance","Power stance","Side profile stance","Cross-leg standing pose","One knee bent pose","Wheelchair fashion pose","Confident seated portrait pose","Cane-assisted glam stance","Step-forward stance","Wall-lean pose","Turned torso pose","Soft runway walk","Center-stage stance","Editorial freeze pose","Stair-step pose","Window-side stance","Balcony lean pose","Red carpet stance","Phone selfie stance","Mirror selfie stance"],
+  femalePoseStyles: ["Hands on hips","One hand on waist","One hand in hair","Both hands relaxed","Arms softly crossed","Holding handbag","Holding phone","Blowing a kiss","Chin touch pose","Shoulder glance","Victory hand sign","Peace sign pose","Finger on lips pose","Looking back pose","Hair flip pose","Over-the-shoulder look","Holding sunglasses","Holding wine glass","Holding coffee cup","Holding bouquet","Holding fan","Wrist bent glam pose","Hand on thigh pose","Model arm drop","Elegant wave pose","Head tilt glam","Holding leash pose","Holding microphone","Holding clutch","Holding jacket collar"],
+  malePoseBases: ["Standing pose","Walking pose","Seated pose","Runway stance","Leaning pose","Over-the-shoulder stance","Power stance","Side profile stance","Wide-leg stance","One foot forward stance","Confident seated portrait pose","Wheelchair fashion pose","Cane-assisted power stance","Wall-lean pose","Stair-step stance","Street stance","Athletic stance","Editorial freeze pose","Balcony lean pose","Red carpet stance","Phone selfie stance","Mirror selfie stance","Low seated pose","Chair reverse sit pose","Window-side stance"],
+  malePoseStyles: ["Arms crossed","One hand in pocket","Both hands relaxed","Holding jacket collar","Watch check pose","Adjusting cuff pose","Holding sunglasses","Holding chain","Phone in hand","Shoulder glance","Chin lift pose","Leaning forward pose","Holding duffel bag","Holding backpack strap","Jacket over shoulder","Hands clasped low","One arm on knee","Holding cane","Holding coffee cup","Holding car key","Looking back pose","Hands at sides","Thumb hooked in pocket","Holding headphones","Streetwear shrug pose","Forearm rest pose","Holding lapel pose","Hand on chin pose","Holding leash pose","Holding chess piece"],
+  neutralPoseBases: ["Standing pose","Walking pose","Seated pose","Runway stance","Leaning pose","Over-the-shoulder stance","Power stance","Side profile stance","Wheelchair fashion pose","Confident seated portrait pose","Cane-assisted glam stance","Wall-lean pose","Editorial freeze pose","Balcony lean pose","Phone selfie stance"],
+  neutralPoseStyles: ["Both hands relaxed","Arms softly crossed","Holding phone","Shoulder glance","Holding sunglasses","Chin touch pose","Victory hand sign","Holding coffee cup","Holding fan","Holding bag","Looking back pose","Head tilt glam","Hands at sides","Holding jacket collar","Holding leash pose"],
+  scenes: {
+    alllocations: ["Inside a luxury nightclub","VIP booth in a nightclub","Rooftop club at night","After-hours jazz lounge","Neon cocktail bar","Underground speakeasy","Velvet cigar lounge","Private karaoke room","Casino floor at midnight","Champagne tower party","Walking through Times Square","On a New York sidewalk","Crossing a city street at night","Luxury shopping district","On a brownstone stoop","On a rooftop in New York","In front of glowing billboards","At a subway entrance","In a SoHo alley","At a downtown food market","At the movies","Leaving a movie theater","Walking an animal in the park","Picnic in the park","Reading at an outdoor café","At a record store","Inside a luxury bookstore","At an arcade","At a bowling lounge","At a rooftop brunch","Inside a private jet","Boarding a private jet","In first-class airport lounge","At a luxury train station","Inside a chauffeured car","On a yacht deck","At a marina","At a five-star resort lobby","At a desert resort","On a helipad","At the beach","Walking the shoreline","On a private beach cabana","At a beach bonfire","On a pier at sunset","At a boardwalk","At a beach club","On rocks by the ocean","Under a striped beach umbrella","At a tropical lagoon","At an amusement park","On a Ferris wheel","On a carousel","At a roller rink","At a carnival game booth","At a photo booth","At a festival food stand","At a neon mini golf course","At a rooftop fair","At a skating rink","In a penthouse suite","In a glam dressing room","In a chandelier ballroom","Inside a luxury spa","In a private gallery","At an auction house preview","At a designer fitting room","In a crystal elevator","On a marble staircase","Inside a mirrored glam hall","Inside a moonlit garden","At a celestial throne room","In a floating cloud palace","Inside a crystal cave","At a surreal neon dreamscape","On a galaxy walkway","In a star tunnel","At a glowing butterfly field","On a futuristic skybridge","At a fantasy water palace","Neon pink and purple gradient backdrop","Lime fade studio background","Toy-box doll packaging backdrop","Glossy studio color wash","Pop-art gradient set","Sticker-sheet character backdrop","Glow studio wall","Flat color fashion backdrop","Doll card backdrop","Bratz poster background","White backdrop","Neutral studio backdrop","Warm neutral backdrop","Outdoor greenery blur","Neon tunnel","Luxury dressing room","Inside a backstage dressing area","Behind the curtain at a fashion show","At a makeup vanity backstage","In a garment rack hallway","By a light-up mirror wall","Near a wig stand corner","At a model call-time station","Inside a styling suite","At a backstage staircase","Near a rolling costume rack","On a rooftop pool deck","At a rooftop dinner setup","On a helipad rooftop","By a rooftop skyline bar","At a rooftop garden party","On a rooftop tennis court","At a rooftop graffiti wall","Under rooftop string lights","On a rainy rooftop ledge","At a rooftop firepit lounge","Inside a beauty supply store aisle","At a nail salon throne chair","Inside a wig boutique","At a hair salon under dryers","In a braid salon station","At a blowout bar mirror","In a barber lounge corner","Inside a lash studio","At a facial spa room","By a shampoo bowl setup","Inside a sneaker store","At a luxury boutique fitting room","Inside a perfume boutique","At a jewelry counter","Inside a handbag showroom","At a streetwear pop-up","Inside a vintage clothing shop","At a sunglasses wall display","In a cosmetics store aisle","At a concept store lounge","At a late-night diner counter","Inside a vinyl listening bar","At a champagne vending wall","At an ice cream truck stop","In a dessert café booth","At a rooftop brunch table","At a boba shop neon wall","Inside a luxury bakery","At a coffee cart stop","At a wine tasting bar","On a subway platform in heels","Inside a mirrored subway car","At a train platform at dusk","Inside a luxury car wash tunnel","At a valet lane","Inside a limo cabin","At a private terminal gate","Inside a sleeper train cabin","At a city bus stop in neon light","On an airport moving walkway","Inside a glass greenhouse","At a rooftop greenhouse café","At a flower market","Inside a butterfly conservatory","At a secret garden gate","In a rose tunnel walkway","At a botanical garden pond","Under hanging vines","By a fountain courtyard","At a moonlit hedge maze","On a basketball court at night","At a rooftop tennis court","By a boxing ring corner","Inside a dance studio","At a yoga loft","On a track field at sunset","At a skate park bowl","Inside a pilates studio","At a gym mirror wall","On bleachers under stadium lights","At a drive-in movie lot","Inside a private movie screening room","At a film set trailer","Inside a photography darkroom set","At a retro cinema marquee","By a projector beam wall","Inside a casting studio","At a soundstage corner","Near a clapperboard setup","At a red carpet press line","Inside an art museum hallway","In a private gallery room","At a sculpture garden","Inside a frame shop","At a mural alley wall","Inside a pottery studio","At a paint-splatter set","Inside a sketchbook loft","By a neon installation room","At a canvas drop cloth set","Inside a luxury closet room","At a marble vanity","By a mirrored closet wall","Inside a penthouse bedroom","At a bathtub photo set","On a fur rug floor setup","Inside a chandelier hallway","At a breakfast-in-bed scene","By a perfume tray vanity","Inside a flea market aisle","At a night market stall","By a flower cart","At a newspaper stand","At a fruit stand corner","By a coffee kiosk","At a city souvenir stand","Under market string lights","At a festival vendor lane","Inside a claw machine arcade","At a neon arcade tunnel","By a dance game machine","At a prize counter","Inside a bowling lounge","At a roller rink disco floor","By a pinball machine wall","At a VR gaming booth","Inside a laser tag lobby","At a photo booth strip station","At a holiday light tunnel","By a pumpkin patch setup","Inside a winter market","In falling autumn leaves","Under cherry blossom trees","At a summer fairground","By a snow-covered bench","Inside a spring flower field","At a New Year's confetti scene","On a moonlit fire escape","In a foggy alley","By a rainy window","At a dim motel hallway","Under a single streetlamp","Inside a candlelit room","By a neon motel sign","At a shadowy stairwell","Inside a midnight laundromat","By a stormy balcony railing","Inside a crystal phone booth","At a floating staircase","Inside a mirrored cube room","At a glowing checkerboard floor","Inside a hologram tunnel","By a liquid chrome wall","At a floating cloud staircase","Inside a glass orb room","By a giant flower prop set","Inside a dreamlike pastel void","Inside a glam podcast room","At a CEO office desk","By a conference room window","Inside a luxury lobby","At a copy room glam set","Inside a startup loft","At a reception desk area","In a glass boardroom","At a creative director office","By an elevator lobby","At a college campus archway","Inside a library aisle","By a locker row","At a campus courtyard","Inside an art classroom","By a school staircase","At a graduation photo backdrop","In a lecture hall seat row","At a trophy case wall","By a school bus stop","At a dog park runway path","Inside a pet boutique","By a cat café window","At a grooming salon setup","On a horse stable walkway","At an aquarium tunnel","Inside a bird conservatory","At a reptile exhibit glow wall","On a ranch fence line","At a pet adoption photo booth","At an infinity pool edge","Inside a spa plunge room","At a marina dock","Inside a poolside bar","At a waterfall overlook","By a reflective indoor pool","Inside a bathhouse steam room","At a lagoon swing set","Inside a crystal chapel","At a bridal suite mirror","By a floral aisle","At a reception dance floor","Under a candlelit archway","Inside a tux fitting room","At a wedding photo booth","By a champagne toast table","In a courthouse hallway","On a romantic balcony","At a Paris-style balcony","By a café terrace table","On a cobblestone lane","Under an ornate streetlamp","At a flower stall in Paris","Inside a patisserie doorway","On a wrought-iron staircase","By a Seine-style bridge railing","At a boutique hotel entry","Near a fashion week poster wall","Inside a vintage diner booth","At a retro gas station","By a jukebox wall","Inside a roller disco","At a motel pool sign","On a checkered floor set","Inside a record store","At a drive-in snack bar","By a payphone booth","Inside a classic car garage","Inside a chrome elevator","At a neon lab corridor","Inside a hologram showroom","On a hover-platform stage","At a cyber runway hall","Inside a glowing server room","At a robot gallery","By a digital waterfall wall","Inside a smart-home control room","Inside a modern church foyer","By stained glass windows","At a candle prayer wall","On church steps at sunset","Inside a chapel aisle","At a gospel concert stage","By a choir loft railing","Inside a quiet prayer room","At a courtyard fountain with doves","On a spiritual retreat balcony","In a library ladder aisle","By a reading nook window","At a marble archive desk","Inside a rare books room","By stacked antique books","At a study lamp table","Inside a poetry lounge","At a mezzanine railing","Inside a quiet reference hall","At a music festival stage edge","Inside a VIP festival tent","At a ferris wheel at dusk","By a glow-stick tunnel","At a food truck lane","Inside a fashion vendor tent","At a confetti cannon moment","By a backstage festival gate","On a grass field under lights","At a wristband check entrance","Inside a jewelry vault room","Behind a hidden bookshelf door","Inside a velvet curtain room","At a members-only lounge entrance","Inside a private vault staircase","By a hidden rooftop greenhouse","Inside a secret tunnel archway","At a coded elevator lobby","Inside a masked-ball corridor","On a small-town main street","At a county fair gate","By a brick post office wall","At a roadside diner","By a town square fountain","On a porch swing setup","At a local thrift store","By a water tower viewpoint","At a farmers market lane","Outside an old movie theater"],
+nightlife: ["Inside a luxury nightclub","VIP booth in a nightclub","Rooftop club at night","After-hours jazz lounge","Neon cocktail bar","Underground speakeasy","Velvet cigar lounge","Private karaoke room","Casino floor at midnight","Champagne tower party"],
+    city: ["Walking through Times Square","On a New York sidewalk","Crossing a city street at night","Luxury shopping district","On a brownstone stoop","On a rooftop in New York","In front of glowing billboards","At a subway entrance","In a SoHo alley","At a downtown food market"],
+    leisure: ["At the movies","Leaving a movie theater","Walking an animal in the park","Picnic in the park","Reading at an outdoor café","At a record store","Inside a luxury bookstore","At an arcade","At a bowling lounge","At a rooftop brunch"],
+    travel: ["Inside a private jet","Boarding a private jet","In first-class airport lounge","At a luxury train station","Inside a chauffeured car","On a yacht deck","At a marina","At a five-star resort lobby","At a desert resort","On a helipad"],
+    beach: ["At the beach","Walking the shoreline","On a private beach cabana","At a beach bonfire","On a pier at sunset","At a boardwalk","At a beach club","On rocks by the ocean","Under a striped beach umbrella","At a tropical lagoon"],
+    fun: ["At an amusement park","On a Ferris wheel","On a carousel","At a roller rink","At a carnival game booth","At a photo booth","At a festival food stand","At a neon mini golf course","At a rooftop fair","At a skating rink"],
+    luxury: ["In a penthouse suite","In a glam dressing room","In a chandelier ballroom","Inside a luxury spa","In a private gallery","At an auction house preview","At a designer fitting room","In a crystal elevator","On a marble staircase","Inside a mirrored glam hall"],
+    fantasy: ["Inside a moonlit garden","At a celestial throne room","In a floating cloud palace","Inside a crystal cave","At a surreal neon dreamscape","On a galaxy walkway","In a star tunnel","At a glowing butterfly field","On a futuristic skybridge","At a fantasy water palace"],
+    studio: ["Neon pink and purple gradient backdrop","Lime fade studio background","Toy-box doll packaging backdrop","Glossy studio color wash","Pop-art gradient set","Sticker-sheet character backdrop","Glow studio wall","Flat color fashion backdrop","Doll card backdrop","Bratz poster background","White backdrop","Neutral studio backdrop","Warm neutral backdrop","Outdoor greenery blur","Neon tunnel","Luxury dressing room"],
+    backstage: ["Inside a backstage dressing area","Behind the curtain at a fashion show","At a makeup vanity backstage","In a garment rack hallway","By a light-up mirror wall","Near a wig stand corner","At a model call-time station","Inside a styling suite","At a backstage staircase","Near a rolling costume rack"],
+    rooftop: ["On a rooftop pool deck","At a rooftop dinner setup","On a helipad rooftop","By a rooftop skyline bar","At a rooftop garden party","On a rooftop tennis court","At a rooftop graffiti wall","Under rooftop string lights","On a rainy rooftop ledge","At a rooftop firepit lounge"],
+    salon: ["Inside a beauty supply store aisle","At a nail salon throne chair","Inside a wig boutique","At a hair salon under dryers","In a braid salon station","At a blowout bar mirror","In a barber lounge corner","Inside a lash studio","At a facial spa room","By a shampoo bowl setup"],
+    retail: ["Inside a sneaker store","At a luxury boutique fitting room","Inside a perfume boutique","At a jewelry counter","Inside a handbag showroom","At a streetwear pop-up","Inside a vintage clothing shop","At a sunglasses wall display","In a cosmetics store aisle","At a concept store lounge"],
+    fooddrink: ["At a late-night diner counter","Inside a vinyl listening bar","At a champagne vending wall","At an ice cream truck stop","In a dessert café booth","At a rooftop brunch table","At a boba shop neon wall","Inside a luxury bakery","At a coffee cart stop","At a wine tasting bar"],
+    transport: ["On a subway platform in heels","Inside a mirrored subway car","At a train platform at dusk","Inside a luxury car wash tunnel","At a valet lane","Inside a limo cabin","At a private terminal gate","Inside a sleeper train cabin","At a city bus stop in neon light","On an airport moving walkway"],
+    garden: ["Inside a glass greenhouse","At a rooftop greenhouse café","At a flower market","Inside a butterfly conservatory","At a secret garden gate","In a rose tunnel walkway","At a botanical garden pond","Under hanging vines","By a fountain courtyard","At a moonlit hedge maze"],
+    sporty: ["On a basketball court at night","At a rooftop tennis court","By a boxing ring corner","Inside a dance studio","At a yoga loft","On a track field at sunset","At a skate park bowl","Inside a pilates studio","At a gym mirror wall","On bleachers under stadium lights"],
+    cinematic: ["At a drive-in movie lot","Inside a private movie screening room","At a film set trailer","Inside a photography darkroom set","At a retro cinema marquee","By a projector beam wall","Inside a casting studio","At a soundstage corner","Near a clapperboard setup","At a red carpet press line"],
+    artistic: ["Inside an art museum hallway","In a private gallery room","At a sculpture garden","Inside a frame shop","At a mural alley wall","Inside a pottery studio","At a paint-splatter set","Inside a sketchbook loft","By a neon installation room","At a canvas drop cloth set"],
+    glamhome: ["Inside a luxury closet room","In a glam dressing room","At a marble vanity","By a mirrored closet wall","Inside a penthouse bedroom","At a bathtub photo set","On a fur rug floor setup","Inside a chandelier hallway","At a breakfast-in-bed scene","By a perfume tray vanity"],
+    streetmarket: ["At a downtown food market","Inside a flea market aisle","At a night market stall","By a flower cart","At a newspaper stand","At a fruit stand corner","By a coffee kiosk","At a city souvenir stand","Under market string lights","At a festival vendor lane"],
+    arcade: ["Inside a claw machine arcade","At a neon arcade tunnel","By a dance game machine","At a prize counter","Inside a bowling lounge","At a roller rink disco floor","By a pinball machine wall","At a VR gaming booth","Inside a laser tag lobby","At a photo booth strip station"],
+    seasonal: ["At a holiday light tunnel","By a pumpkin patch setup","Inside a winter market","At a beach bonfire","In falling autumn leaves","Under cherry blossom trees","At a summer fairground","By a snow-covered bench","Inside a spring flower field","At a New Year's confetti scene"],
+    moody: ["On a moonlit fire escape","In a foggy alley","By a rainy window","At a dim motel hallway","Under a single streetlamp","Inside a candlelit room","By a neon motel sign","At a shadowy stairwell","Inside a midnight laundromat","By a stormy balcony railing"],
+    surreal: ["Inside a crystal phone booth","At a floating staircase","Inside a mirrored cube room","At a glowing checkerboard floor","Inside a hologram tunnel","By a liquid chrome wall","At a floating cloud staircase","Inside a glass orb room","By a giant flower prop set","Inside a dreamlike pastel void"],
+    office: ["Inside a glam podcast room","At a CEO office desk","By a conference room window","Inside a luxury lobby","At a copy room glam set","Inside a startup loft","At a reception desk area","In a glass boardroom","At a creative director office","By an elevator lobby"],
+    school: ["At a college campus archway","Inside a library aisle","By a locker row","At a campus courtyard","Inside an art classroom","By a school staircase","At a graduation photo backdrop","In a lecture hall seat row","At a trophy case wall","By a school bus stop"],
+    petworld: ["At a dog park runway path","Inside a pet boutique","By a cat café window","At a grooming salon setup","On a horse stable walkway","At an aquarium tunnel","Inside a bird conservatory","At a reptile exhibit glow wall","On a ranch fence line","At a pet adoption photo booth","At a petting zoo"],
+    waterlux: ["On a yacht deck","At an infinity pool edge","Inside a spa plunge room","At a marina dock","On a private beach cabana","Inside a poolside bar","At a waterfall overlook","By a reflective indoor pool","Inside a bathhouse steam room","At a lagoon swing set"],
+    wedding: ["Inside a crystal chapel","At a bridal suite mirror","By a floral aisle","At a reception dance floor","Under a candlelit archway","Inside a tux fitting room","At a wedding photo booth","By a champagne toast table","In a courthouse hallway","On a romantic balcony"],
+    parisian: ["At a Paris-style balcony","By a café terrace table","On a cobblestone lane","Under an ornate streetlamp","At a flower stall in Paris","Inside a patisserie doorway","On a wrought-iron staircase","By a Seine-style bridge railing","At a boutique hotel entry","Near a fashion week poster wall"],
+    retro: ["Inside a vintage diner booth","At a retro gas station","By a jukebox wall","Inside a roller disco","At a motel pool sign","On a checkered floor set","Inside a record store","At a drive-in snack bar","By a payphone booth","Inside a classic car garage"],
+    futuristic: ["On a futuristic skybridge","Inside a chrome elevator","At a neon lab corridor","Inside a hologram showroom","On a hover-platform stage","At a cyber runway hall","Inside a glowing server room","At a robot gallery","By a digital waterfall wall","Inside a smart-home control room"],
+    faith: ["Inside a modern church foyer","By stained glass windows","At a candle prayer wall","On church steps at sunset","Inside a chapel aisle","At a gospel concert stage","By a choir loft railing","Inside a quiet prayer room","At a courtyard fountain with doves","On a spiritual retreat balcony"],
+    library: ["Inside a luxury bookstore","In a library ladder aisle","By a reading nook window","At a marble archive desk","Inside a rare books room","By stacked antique books","At a study lamp table","Inside a poetry lounge","At a mezzanine railing","Inside a quiet reference hall"],
+    festival: ["At a music festival stage edge","Inside a VIP festival tent","At a ferris wheel at dusk","By a glow-stick tunnel","At a food truck lane","Inside a fashion vendor tent","At a confetti cannon moment","By a backstage festival gate","On a grass field under lights","At a wristband check entrance"],
+    hiddenspots: ["Inside a jewelry vault room","Behind a hidden bookshelf door","At a secret garden gate","Inside a velvet curtain room","At a members-only lounge entrance","Inside a private vault staircase","By a hidden rooftop greenhouse","Inside a secret tunnel archway","At a coded elevator lobby","Inside a masked-ball corridor"],
+    smalltown: ["On a small-town main street","At a county fair gate","By a brick post office wall","At a roadside diner","By a town square fountain","On a porch swing setup","At a local thrift store","By a water tower viewpoint","At a farmers market lane","Outside an old movie theater"],
+    glamtravel: ["Inside a private movie screening room","At a hotel hallway","Inside a suite bathtub set","At a resort balcony","In an airport luxury lounge","At a ski lodge fireplace","Inside a desert glamping tent","At an overwater villa deck","By a suitcase carousel wall","At a concierge desk"]
+  },
+
+  lighting: {
+    glam: ["Soft beauty lighting","Crystal glam lighting","Golden hour editorial lighting","Luxury beauty dish lighting","Glossy skin lighting"],
+    street: ["High contrast editorial lighting","Street flash lighting","Cinematic city glow lighting","Moody directional lighting","Backlit silhouette lighting"],
+    creative: ["Crisp commercial lighting","Studio spotlight lighting","Content creator set lighting","Balanced professional lighting","Fashion campaign lighting"],
+    fantasy: ["Volumetric god rays","Neon aura lighting","Cosmic glow lighting","Ethereal cinematic lighting","Dream haze lighting"]
+  },
+  cameraAngles: ["Portrait shot","Runway camera shot","Fashion editorial shot","Street photography shot","Over-the-shoulder shot","Top-down dramatic shot","High angle shot","Eye-level sharp shot","85mm portrait shot","Full-body campaign shot","Bird's-eye view","Worm's-eye view","Dutch angle shot","Low angle power shot","Extreme close-up","Close-up beauty shot","Medium shot","Wide cinematic shot","Long shot","Three-quarter shot","Profile shot","Side angle portrait","Rear view shot","Back shoulder view","Front-facing centered shot","Off-center composition shot","Candid paparazzi angle","Selfie angle","Mirror selfie angle","Security camera angle","Drone overhead angle","Balcony downshot","Floor-level angle","Knee-height angle","Shoulder-level angle","Chest-level angle","Waist-level angle","Tilted overhead angle","Top corner angle","Window light angle","Silhouette angle","Through-the-glass angle","Reflection shot","Fisheye lens angle","Telephoto compression shot","Macro beauty angle","Editorial zoomed-out shot","Catwalk end-shot","Staircase down-angle","Rooftop aerial angle"],
+  representationFeatures: ["Vitiligo patterning","Albinism representation","Down syndrome facial features","Alopecia representation","Facial birthmark","Port-wine stain","Visible surgical scar","Eczema texture representation","Psoriasis texture representation","Limb difference","Prosthetic arm","Prosthetic leg","Wheelchair user","Power wheelchair user","Cane user","Walker user","Forearm crutches","White cane user","Hearing aids visible","Cochlear implant visible","Low vision representation","Blind representation","Service dog included","Adaptive fashion styling","Scoliosis representation","Dwarfism representation","Cerebral palsy representation","Mobility difference representation"],
+  invisibleFeatures: ["Autistic representation","ADHD representation","Dyslexia representation","Dyspraxia representation","Chronic illness representation","Chronic pain representation","Fibromyalgia representation","Epilepsy representation","PTSD representation","Anxiety-related disability representation","Sensory-sensitive styling","Hearing impaired representation","Hard of hearing representation","Invisible disability representation","Neurodivergent representation","Learning disability representation","Processing difference representation"],
+  assistiveDevices: ["None","Wheelchair","Power wheelchair","Cane","Walker","Forearm crutches","White cane","Hearing aids","Cochlear implant","Prosthetic arm","Prosthetic leg","Service dog","Communication tablet","AAC device","Adaptive headphones","Medical alert bracelet"],
+  medicalDevices: ["None","Insulin pump","Continuous glucose monitor","Feeding tube","Ostomy bag","Compression gloves","Compression socks","Adaptive hand brace","Kinesiology tape","Medication pouch","Portable oxygen tubing","Smart health watch"],
+  styleGroups: {
+    Female: { nightlife:{weight:8}, city:{weight:10}, leisure:{weight:6}, travel:{weight:6}, beach:{weight:4}, fun:{weight:4}, luxury:{weight:8}, fantasy:{weight:6}, studio:{weight:18} },
+    Male: { city:{weight:10}, nightlife:{weight:8}, leisure:{weight:6}, travel:{weight:6}, luxury:{weight:6}, studio:{weight:8}, fantasy:{weight:4} },
+    Nonbinary: { city:{weight:8}, nightlife:{weight:6}, luxury:{weight:6}, studio:{weight:10}, fantasy:{weight:6}, leisure:{weight:6} }
+  }
+};
+
+const femalePresetMap = {
+  "Golden ombre curl hoodie doll": { mode:"Glossy Bratz Doll", hairStyle:"Big ombre spiral curls", hairColor:"Black to Blonde Ombre", makeup:"Bratz doll glam", eyeshadow:"Gold glitter cat eye", eyebrows:"Bratz doll brows", lipCombo:"Pouty nude doll lips", faceDetails:"Doll nose contour and glossy highlight", dollFace:"Dramatic Bratz doll proportions", babyHair:"Extra glossy sculpted edges", lashes:"Bratz-Inspired Lashes", accessory:"Large gold hoop earrings", outfitTop:"Cropped hoodie", outfitBottom:"Pink sweatpants", shoeType:"Chunky sneakers", shoeBrand:"Designer boutique brand", poseBase:"Standing pose", poseStyle:"Both hands relaxed", sceneCategory:"All Locations", sceneLocation:"Neon pink and purple gradient backdrop", lighting:"Glossy skin lighting", cameraAngle:"Portrait shot", eyes:"Gold Fantasy", extraDirection:"glossy ombre doll curls, plush lips, bold gold eye glam, oversized doll eyes" },
+  "BOSS pink sweatsuit doll": { mode:"Glossy Bratz Doll", hairStyle:"Long side-part glam waves", hairColor:"Black with Emerald Sheen", makeup:"Glossy doll face beat", eyeshadow:"Gold glitter cat eye", eyebrows:"Fluffy laminated brows", lipCombo:"Honey nude gloss combo", faceDetails:"Airbrushed contour and doll blush", dollFace:"Oversized almond eyes and plush lips", babyHair:"Luxury editorial baby hairs", lashes:"Mega doll lashes", accessory:"Large gold hoop earrings", outfitTop:"Off-shoulder BOSS sweatshirt", outfitBottom:"Matching joggers", shoeType:"Chunky sneakers", shoeBrand:"Designer boutique brand", poseBase:"Standing pose", poseStyle:"Both hands relaxed", sceneCategory:"All Locations", sceneLocation:"Pop-art gradient set", lighting:"Glossy skin lighting", cameraAngle:"Portrait shot", eyes:"Gold Fantasy", extraDirection:"pink athleisure doll vibe, glossy waves, luxury hoop earrings, plush lips" },
+  "Sleek black ponytail leather doll": { mode:"Glossy Bratz Doll", hairStyle:"Extra-long high ponytail with swoop", hairColor:"Jet Black", makeup:"Snatched doll contour", eyeshadow:"Gold inner-corner spotlight", eyebrows:"Sharp arched brows", lipCombo:"Warm brown overlined pout", faceDetails:"Extra bright under-eye glam", dollFace:"High-glam oversized eye proportions", babyHair:"Ultra snatched edges", lashes:"Bold Cat Eye Extensions", accessory:"Large gold hoop earrings", outfitTop:"Leather zip crop jacket", outfitBottom:"Black moto pants", shoeType:"Platform combat boots", shoeBrand:"Designer boutique brand", poseBase:"Standing pose", poseStyle:"Both hands relaxed", sceneCategory:"All Locations", sceneLocation:"Glow studio wall", lighting:"Soft beauty lighting", cameraAngle:"Portrait shot", eyes:"Gold Fantasy", extraDirection:"snatched sleek ponytail, black leather fit, glossy doll finish, rich gold jewelry" },
+  "Platinum denim glam doll": { mode:"Glossy Bratz Doll", hairStyle:"Voluminous highlighted doll curls", hairColor:"Dark Root Platinum", makeup:"Golden doll glow", eyeshadow:"Bronze halo with glitter", eyebrows:"Soft natural brows", lipCombo:"Caramel gloss pout", faceDetails:"Golden goddess cheek pop", lashes:"Mega doll lashes", accessory:"Layered gold medallions", outfitTop:"Ripped denim jacket top", outfitBottom:"High-waist ripped jeans", shoeType:"Chunky sneakers", shoeBrand:"Designer boutique brand", poseBase:"Standing pose", poseStyle:"Both hands relaxed", sceneCategory:"All Locations", sceneLocation:"Glossy studio color wash", lighting:"Glossy skin lighting", cameraAngle:"Portrait shot", eyes:"Gold Fantasy", extraDirection:"platinum doll curls, denim glam, glossy pout, soft gold editorial glow" },
+  "Mint fuzzy bunny doll": { mode:"Glossy Bratz Doll", hairStyle:"Soft-glam pageant curls", hairColor:"Burgundy Plum Blend", makeup:"Bratz doll glam", eyeshadow:"Neon green glam lid", eyebrows:"Fluffy laminated brows", lipCombo:"Honey nude gloss combo", faceDetails:"Freckles across nose bridge", dollFace:"Cute button nose and oversized eyes", babyHair:"Soft natural baby hairs", lashes:"Rounded Doll Lashes", accessory:"Large gold hoop earrings", outfitTop:"Fuzzy bunny hoodie", outfitBottom:"High-waist shorts", shoeType:"Chunky sneakers", shoeBrand:"Designer boutique brand", poseBase:"Seated pose", poseStyle:"Chin touch pose", handProps:"No hand prop", sceneCategory:"All Locations", sceneLocation:"Lime fade studio background", weatherAtmosphere:"Neon haze", lighting:"Glossy skin lighting", cameraAngle:"Portrait shot", eyes:"Emerald Green", extraDirection:"cute plush bunny hoodie, playful freckles, burgundy curls, oversized glossy eyes" },
+  "Green graffiti curl doll": { mode:"Glossy Bratz Doll", hairStyle:"Shoulder-length fluffy doll curls", hairColor:"Black to Blonde Ombre", makeup:"Big-eye glam base", eyeshadow:"Emerald Cut Crease", eyebrows:"Bratz doll brows", lipCombo:"Pouty nude doll lips", faceDetails:"Soft lit-from-within complexion", dollFace:"Dramatic Bratz doll proportions", babyHair:"Extra glossy sculpted edges", lashes:"Bratz-Inspired Lashes", accessory:"Large gold hoop earrings", outfitTop:"Graffiti crop top", outfitBottom:"Camo pants", shoeType:"Designer sneakers", shoeBrand:"Balenciaga", poseBase:"Standing pose", poseStyle:"One hand on waist", sceneCategory:"All Locations", sceneLocation:"Lime fade studio background", lighting:"Glossy skin lighting", cameraAngle:"Portrait shot", eyes:"Warm Brown", extraDirection:"graffiti street doll vibe, fluffy curls, layered chains, playful attitude" },
+  "Split-color bob doll": { mode:"Glossy Bratz Doll", hairStyle:"Split-color curly bob", hairColor:"Two-Tone Split Black and Blonde", makeup:"Glossy doll face beat", eyeshadow:"Gold inner-corner spotlight", eyebrows:"Soft natural brows", lipCombo:"Caramel gloss pout", faceDetails:"Snatched jaw contour with blush tap", lashes:"Rounded Doll Lashes", accessory:"Layered gold medallions", outfitTop:"Neon green street crop top", outfitBottom:"Leather belted pants", shoeType:"Platform combat boots", shoeBrand:"Designer boutique brand", poseBase:"Standing pose", poseStyle:"Both hands relaxed", sceneCategory:"All Locations", sceneLocation:"Pop-art gradient set", lighting:"Glossy skin lighting", cameraAngle:"Portrait shot", eyes:"Gold Fantasy", extraDirection:"split-color bob, graphic green fashion, glossy Bratz face, sleek editorial doll style" },
+  "Yellow varsity doll": { mode:"Glossy Bratz Doll", hairStyle:"Snatched sleek center-part inches", hairColor:"Jet Black", makeup:"Big-eye glam base", eyeshadow:"Gold glitter cat eye", eyebrows:"Bratz doll brows", lipCombo:"Pouty nude doll lips", faceDetails:"Doll nose contour and glossy highlight", dollFace:"Big glossy eyes with fuller cheeks", babyHair:"Minimal clean edges", lashes:"Open Eye Lashes", accessory:"Belly piercing", outfitTop:"Sporty varsity crop top", outfitBottom:"Joggers", shoeType:"Designer sneakers", shoeBrand:"Balenciaga", poseBase:"Standing pose", poseStyle:"Both hands relaxed", sceneCategory:"All Locations", sceneLocation:"Doll card backdrop", lighting:"Glossy skin lighting", cameraAngle:"Portrait shot", eyes:"Warm Brown", extraDirection:"sporty varsity doll vibe, glossy sleek hair, gold jewelry, pouty lips" },
+  "Blunt bang ponytail doll": { mode:"Glossy Bratz Doll", hairStyle:"Blunt bang ponytail", hairColor:"Jet Black", makeup:"Bratz doll glam", eyeshadow:"Neon green glam lid", eyebrows:"Sharp arched brows", lipCombo:"Warm brown overlined pout", faceDetails:"Extra bright under-eye glam", dollFace:"Oversized almond eyes and plush lips", babyHair:"Luxury editorial baby hairs", lashes:"Mega doll lashes", accessory:"Large gold hoop earrings", outfitTop:"Luxury hoodie", outfitBottom:"Joggers", shoeType:"Designer sneakers", shoeBrand:"Balenciaga", poseBase:"Standing pose", poseStyle:"Both hands relaxed", sceneCategory:"All Locations", sceneLocation:"Neon pink and purple gradient backdrop", lighting:"Glossy skin lighting", cameraAngle:"Portrait shot", eyes:"Gold Fantasy", extraDirection:"blunt bang ponytail, snatched doll face, sharp green eye glam, glossy studio finish" }
+};
+
+const el = (id) => document.getElementById(id);
+const controls = {
+  builderMode: el("builderMode"), characterCount: el("characterCount"), groupType: el("groupType"), groupMood: el("groupMood"), groupPose: el("groupPose"), coordinationStyle: el("coordinationStyle"), eventStory: el("eventStory"), eventAction: el("eventAction"), eventProps: el("eventProps"), groupSceneOverride: el("groupSceneOverride"), groupNotes: el("groupNotes"), mode: el("mode"), gender: el("gender"), characterPreset: el("characterPreset"), characterTitle: el("characterTitle"), colorPalette: el("colorPalette"), ethnicity: el("ethnicity"), skinTone: el("skinTone"), bodyType: el("bodyType"), heightVibe: el("heightVibe"), ageVibe: el("ageVibe"), expressionMood: el("expressionMood"),
+  hairStyle: el("hairStyle"), hairColor: el("hairColor"), makeup: el("makeup"), eyeshadow: el("eyeshadow"), eyebrows: el("eyebrows"), lipCombo: el("lipCombo"),
+  faceDetails: el("faceDetails"), dollFace: el("dollFace"), babyHair: el("babyHair"), lashes: el("lashes"), nailShape: el("nailShape"), nailDesign: el("nailDesign"), grooming: el("grooming"),
+  eyes: el("eyes"), accessory: el("accessory"), outfitTop: el("outfitTop"), outfitBottom: el("outfitBottom"), shoeType: el("shoeType"), shoeBrand: el("shoeBrand"), handProps: el("handProps"), weatherAtmosphere: el("weatherAtmosphere"),
+  poseBase: el("poseBase"), poseStyle: el("poseStyle"), sceneCategory: el("sceneCategory"), sceneLocation: el("sceneLocation"),
+  lighting: el("lighting"), cameraAngle: el("cameraAngle"), framingCrop: el("framingCrop"), styleStrength: el("styleStrength"), upscale: el("upscale"), babyToddlerRole: el("babyToddlerRole"), babyToddlerHair: el("babyToddlerHair"), babyToddlerOutfit: el("babyToddlerOutfit"), babyToddlerProp: el("babyToddlerProp"), babyToddlerPose: el("babyToddlerPose"), babyToddlerNotes: el("babyToddlerNotes"),
+  representationFeatures: el("representationFeatures"), invisibleFeatures: el("invisibleFeatures"), assistiveDevices: el("assistiveDevices"),
+  medicalDevices: el("medicalDevices"), customInclusion: el("customInclusion"), extraDirection: el("extraDirection"),
+  char2Role: el("char2Role"), char2Gender: el("char2Gender"), char2Ethnicity: el("char2Ethnicity"), char2SkinTone: el("char2SkinTone"), char2HairStyle: el("char2HairStyle"), char2HairColor: el("char2HairColor"), char2Outfit: el("char2Outfit"), char2Expression: el("char2Expression"), char2Props: el("char2Props"), char2Notes: el("char2Notes"), char3Role: el("char3Role"), char3Gender: el("char3Gender"), char3Ethnicity: el("char3Ethnicity"), char3SkinTone: el("char3SkinTone"), char3HairStyle: el("char3HairStyle"), char3HairColor: el("char3HairColor"), char3Outfit: el("char3Outfit"), char3Expression: el("char3Expression"), char3Props: el("char3Props"), char3Notes: el("char3Notes"), char4Role: el("char4Role"), char4Gender: el("char4Gender"), char4Ethnicity: el("char4Ethnicity"), char4SkinTone: el("char4SkinTone"), char4HairStyle: el("char4HairStyle"), char4HairColor: el("char4HairColor"), char4Outfit: el("char4Outfit"), char4Expression: el("char4Expression"), char4Props: el("char4Props"), char4Notes: el("char4Notes"), output: el("promptOutput"), savedList: el("savedList"), savedBuilds: el("savedBuilds"), copyStatus: el("copyStatus")
+};
+
+let lastRandomSignature = "";
+let recentSignatures = [];
+
+const OPTIONAL_SELECT_IDS = new Set([
+  "bodyType","heightVibe","ageVibe","expressionMood","hairStyle","hairColor","makeup","eyeshadow","eyebrows","lipCombo",
+  "faceDetails","dollFace","babyHair","lashes","nailShape","nailDesign","grooming","eyes","accessory","outfitTop","outfitBottom","representationFeatures","invisibleFeatures",
+  "shoeType","shoeBrand","handProps","poseBase","poseStyle","sceneLocation","weatherAtmosphere","lighting","cameraAngle","colorPalette","framingCrop","representationFeatures","invisibleFeatures","assistiveDevices","medicalDevices","babyToddlerHair","babyToddlerOutfit","babyToddlerProp","babyToddlerPose",
+  "char2HairColor","char2Expression","char3HairColor","char3Expression","char4HairColor","char4Expression","eventProps"
+]);
+
+function isOptionalSelect(select){
+  return OPTIONAL_SELECT_IDS.has(select.id);
+}
+function addNoneOption(select, previous){
+  if(!isOptionalSelect(select)) return;
+  const none = document.createElement("option");
+  none.value = "";
+  none.textContent = "None / Skip";
+  if(previous.length === 0 || previous.includes("")) none.selected = true;
+  select.appendChild(none);
+}
+function fillSelect(select, items){
+  const previous = Array.from(select.selectedOptions || []).map(option => option.value);
+  select.innerHTML = "";
+  addNoneOption(select, previous);
+  items.forEach(item => {
+    const option = document.createElement("option");
+    option.value = item;
+    option.textContent = item;
+    if(previous.includes(item)) option.selected = true;
+    select.appendChild(option);
+  });
+  if(select.multiple){
+    if(!select.selectedOptions.length && select.options.length){
+      if(isOptionalSelect(select)) select.options[0].selected = true;
+      else select.options[0].selected = true;
+    }
+  } else {
+    if(select.options.length){
+      const preferred = previous.find(v => Array.from(select.options).some(opt => opt.value === v));
+      if(preferred !== undefined){
+        select.value = preferred;
+      } else if(isOptionalSelect(select)) {
+        select.value = "";
+      } else {
+        select.value = select.options[0].value;
+      }
+    }
+  }
+}
+function fillMultiSelect(select, items){
+  fillSelect(select, items);
+}
+function getSelectedValues(select){
+  return Array.from(select.selectedOptions).map(option => option.value).filter(value => value !== "");
+}
+function setSelectedValues(select, values){
+  const arr = Array.isArray(values) ? values : [values];
+  Array.from(select.options).forEach(option => option.selected = arr.includes(option.value));
+  if(isOptionalSelect(select) && arr.filter(Boolean).length === 0){
+    const noneOption = Array.from(select.options).find(option => option.value === "");
+    if(noneOption) noneOption.selected = true;
+  }
+}
+function firstSelected(select){ return getSelectedValues(select)[0] || ""; }
+function joinSelected(select){ return getSelectedValues(select).join(", "); }
+function getSceneCategories(){ 
+  return Object.keys(data.scenes).map(key => key === "alllocations" ? "All Locations" : key.charAt(0).toUpperCase() + key.slice(1)); 
+}
+function keyFromCategory(label){ 
+  if(label === "All Locations") return "alllocations";
+  return label.charAt(0).toLowerCase() + label.slice(1); 
+}
+function fillSceneLocationsFromCategory(categoryLabel){
+  const key = keyFromCategory(categoryLabel);
+  fillSelect(controls.sceneLocation, data.scenes[key] || []);
+}
+function updateGenderFields(){
+  const gender = controls.gender.value;
+  document.querySelectorAll(".female-only").forEach(node => node.style.display = gender === "Female" ? "flex" : "none");
+  document.querySelectorAll(".male-only").forEach(node => node.style.display = gender === "Male" ? "flex" : "none");
+}
+function populateByGender(){
+  const gender = controls.gender.value;
+  fillSelect(controls.mode, data.modes);
+  fillSelect(controls.colorPalette, data.colorPalettes);
+  fillSelect(controls.ethnicity, data.ethnicities);
+  fillSelect(controls.skinTone, data.skinTones);
+  fillSelect(controls.framingCrop, data.framingCrops);
+  fillSelect(controls.babyToddlerHair, data.babyToddlerHairOptions);
+  fillSelect(controls.babyToddlerOutfit, data.babyToddlerOutfitOptions);
+  fillSelect(controls.babyToddlerProp, data.babyToddlerPropOptions);
+  fillSelect(controls.babyToddlerPose, data.babyToddlerPoseOptions);
+  fillSelect(controls.char2Ethnicity, data.ethnicities);
+  fillSelect(controls.char3Ethnicity, data.ethnicities);
+  fillSelect(controls.char4Ethnicity, data.ethnicities);
+  fillSelect(controls.char2SkinTone, data.skinTones);
+  fillSelect(controls.char3SkinTone, data.skinTones);
+  fillSelect(controls.char4SkinTone, data.skinTones);
+  fillSelect(controls.char2HairColor, data.hairColors);
+  fillSelect(controls.char3HairColor, data.hairColors);
+  fillSelect(controls.char4HairColor, data.hairColors);
+  fillSelect(controls.char2Expression, data.expressionMoods);
+  fillSelect(controls.char3Expression, data.expressionMoods);
+  fillSelect(controls.char4Expression, data.expressionMoods);
+  fillSelect(controls.bodyType, data.bodyTypes);
+  fillSelect(controls.heightVibe, data.heightVibes);
+  fillSelect(controls.ageVibe, data.ageVibes);
+  fillSelect(controls.expressionMood, data.expressionMoods);
+  fillSelect(controls.handProps, data.handProps);
+  fillSelect(controls.weatherAtmosphere, data.weatherAtmospheres);
+  fillSelect(controls.hairColor, data.hairColors);
+  fillSelect(controls.eyes, data.eyes);
+  fillSelect(controls.cameraAngle, data.cameraAngles);
+  fillMultiSelect(controls.representationFeatures, data.representationFeatures);
+  fillMultiSelect(controls.invisibleFeatures, data.invisibleFeatures);
+  fillMultiSelect(controls.assistiveDevices, data.assistiveDevices);
+  fillMultiSelect(controls.medicalDevices, data.medicalDevices);
+
+  if(gender === "Female"){
+    fillSelect(controls.characterPreset, data.characterPresets);
+    fillSelect(controls.hairStyle, data.femaleHair);
+    fillSelect(controls.makeup, data.femaleMakeup);
+    fillSelect(controls.eyeshadow, data.femaleEyeshadow);
+    fillSelect(controls.eyebrows, data.femaleEyebrows);
+    fillSelect(controls.lipCombo, data.femaleLipCombos);
+    fillSelect(controls.faceDetails, data.femaleFaceDetails);
+    fillSelect(controls.dollFace, data.femaleDollFace);
+    fillSelect(controls.babyHair, data.femaleBabyHair);
+    fillSelect(controls.lashes, data.femaleLashes);
+    fillSelect(controls.nailShape, data.femaleNailShapes);
+    fillSelect(controls.nailDesign, data.femaleNailDesigns);
+    fillSelect(controls.accessory, data.femaleAccessories);
+    fillSelect(controls.outfitTop, data.femaleOutfitTops);
+    fillSelect(controls.outfitBottom, data.femaleOutfitBottoms);
+    fillSelect(controls.shoeType, data.femaleShoeTypes);
+    fillSelect(controls.shoeBrand, data.femaleShoeBrands);
+    fillSelect(controls.poseBase, data.femalePoseBases);
+    fillSelect(controls.poseStyle, data.femalePoseStyles);
+  } else if(gender === "Male"){
+    fillSelect(controls.hairStyle, data.maleHair);
+    fillSelect(controls.grooming, data.maleGrooming);
+    fillSelect(controls.accessory, data.maleAccessories);
+    fillSelect(controls.outfitTop, data.maleOutfitTops);
+    fillSelect(controls.outfitBottom, data.maleOutfitBottoms);
+    fillSelect(controls.shoeType, data.maleShoeTypes);
+    fillSelect(controls.shoeBrand, data.maleShoeBrands);
+    fillSelect(controls.poseBase, data.malePoseBases);
+    fillSelect(controls.poseStyle, data.malePoseStyles);
+  } else {
+    fillSelect(controls.hairStyle, data.neutralHair);
+    fillSelect(controls.accessory, data.neutralAccessories);
+    fillSelect(controls.outfitTop, data.neutralOutfitTops);
+    fillSelect(controls.outfitBottom, data.neutralOutfitBottoms);
+    fillSelect(controls.shoeType, data.neutralShoeTypes);
+    fillSelect(controls.shoeBrand, data.neutralShoeBrands);
+    fillSelect(controls.poseBase, data.neutralPoseBases);
+    fillSelect(controls.poseStyle, data.neutralPoseStyles);
+  }
+
+  fillSelect(controls.sceneCategory, getSceneCategories());
+  controls.sceneCategory.value = "All Locations";
+  fillSceneLocationsFromCategory(controls.sceneCategory.value);
+  fillSelect(controls.lighting, [...data.lighting.glam, ...data.lighting.street, ...data.lighting.creative, ...data.lighting.fantasy]);
+  updateGenderFields();
+}
+
+function updateGroupCards(){
+  const count = parseInt(controls.characterCount.value || "1", 10);
+  if(count > 1 && controls.builderMode.value !== "Multi-Character"){
+    controls.builderMode.value = "Multi-Character";
+  }
+  const isMulti = controls.builderMode.value === "Multi-Character" || count > 1;
+  const card2 = document.getElementById("character2Card");
+  const card3 = document.getElementById("character3Card");
+  const card4 = document.getElementById("character4Card");
+  card2.style.display = isMulti && count >= 2 ? "block" : "none";
+  card3.style.display = isMulti && count >= 3 ? "block" : "none";
+  card4.style.display = isMulti && count >= 4 ? "block" : "none";
+}
+
+function buildAdditionalCharacter(index){
+  const role = controls[`char${index}Role`].value.trim();
+  const gender = controls[`char${index}Gender`].value.trim();
+  const ethnicity = controls[`char${index}Ethnicity`].value.trim();
+  const skinTone = controls[`char${index}SkinTone`].value.trim();
+  const hairStyle = controls[`char${index}HairStyle`].value.trim();
+  const hairColor = joinSelected(controls[`char${index}HairColor`]);
+  const outfit = controls[`char${index}Outfit`].value.trim();
+  const expression = joinSelected(controls[`char${index}Expression`]);
+  const props = controls[`char${index}Props`].value.trim();
+  const notes = controls[`char${index}Notes`].value.trim();
+
+  if(!role && !outfit && !hairStyle && !notes) return "";
+  let line = `Character ${index}: ${role || "additional character"}, ${gender || "person"} with ${ethnicity || "custom"} features and ${skinTone || "custom"} skin tone`;
+  if(hairStyle) line += `, ${hairStyle}`;
+  if(hairColor) line += ` in ${hairColor}`;
+  if(outfit) line += `. Outfit: ${outfit}`;
+  if(expression) line += `. Expression / mood: ${expression}`;
+  if(props) line += `. Hand prop / item: ${props}`;
+  if(notes) line += `. Extra notes: ${notes}`;
+  return line + `.`;
+}
+
+function applyFemaleCharacterPreset(name){
+  const preset = femalePresetMap[name];
+  if(!preset) return;
+  applyPresetToForm({ gender: "Female", characterPreset: name, ...preset });
+  generatePrompt();
+}
+function pickRandom(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+function chance(percent){ return Math.random() * 100 < percent; }
+function pickWeightedGroup(gender){
+  const groups = data.styleGroups[gender];
+  const entries = Object.entries(groups);
+  const total = entries.reduce((sum, [, obj]) => sum + obj.weight, 0);
+  let roll = Math.random() * total;
+  for(const [name, obj] of entries){
+    roll -= obj.weight;
+    if(roll <= 0) return name;
+  }
+  return entries[0][0];
+}
+function pickMany(arr, maxCount){
+  const pool = [...arr];
+  const count = Math.floor(Math.random() * (maxCount + 1));
+  const chosen = [];
+  for(let i=0; i<count; i++){
+    if(!pool.length) break;
+    const index = Math.floor(Math.random() * pool.length);
+    chosen.push(pool.splice(index, 1)[0]);
+  }
+  return chosen;
+}
+function smartPickForGender(gender){
+  const group = pickWeightedGroup(gender);
+  const preset = {
+    mode: pickRandom(data.modes),
+    gender,
+    ethnicity: pickRandom(data.ethnicities),
+    skinTone: pickRandom(data.skinTones),
+    bodyType: pickRandom(data.bodyTypes),
+    heightVibe: pickRandom(data.heightVibes),
+    ageVibe: pickRandom(data.ageVibes),
+    expressionMood: pickRandom(data.expressionMoods),
+    handProps: pickRandom(data.handProps),
+    weatherAtmosphere: pickRandom(data.weatherAtmospheres),
+    hairColor: pickRandom(data.hairColors),
+    eyes: pickRandom(data.eyes),
+    cameraAngle: pickRandom(data.cameraAngles),
+    styleStrength: pickRandom(["Subtle realism","Balanced glam","Strong glam editorial","Full hyper-real doll","Ultra editorial intensity"]),
+    upscale: chance(50) ? "Ultra-detailed 8K upscale" : (chance(50) ? "Ultra-detailed 4K upscale" : "Standard detail"),
+    sceneCategory: chance(45) ? "All Locations" : pickRandom(getSceneCategories()),
+    sceneLocation: "",
+    lighting: pickRandom([...data.lighting.glam, ...data.lighting.street, ...data.lighting.creative, ...data.lighting.fantasy]),
+    representationFeatures: pickMany(data.representationFeatures, 2),
+    invisibleFeatures: pickMany(data.invisibleFeatures, 2),
+    assistiveDevices: pickMany(data.assistiveDevices.filter(x => x !== "None"), 2),
+    medicalDevices: pickMany(data.medicalDevices.filter(x => x !== "None"), 2),
+    extraDirection: pickRandom([
+      "clean confident urban attitude","bold creator energy","sharp styling with luxury edge","strong style presence with inclusive representation",
+      "high-end editorial energy","luxury glam confidence","polished power and elegance","inclusive red carpet level styling",
+      "creative director energy","camera-ready content creator vibe","modern premium styling","inclusive and aspirational visual storytelling",
+      "dreamy surreal confidence","otherworldly glam energy","cinematic fantasy styling","bold inclusive fantasy representation",
+      "glossy doll glam, oversized eyes, plush lips, polished baby hairs, luxury sticker-sheet vibe"
+    ])
+  };
+  const pickedSceneKey = keyFromCategory(preset.sceneCategory);
+  preset.sceneLocation = pickRandom(data.scenes[pickedSceneKey]);
+
+  if(gender === "Female"){
+    preset.characterPreset = pickRandom(data.characterPresets);
+    if(chance(32)){
+      Object.assign(preset, femalePresetMap[preset.characterPreset]);
+      preset.gender = "Female";
+    } else {
+      preset.hairStyle = pickRandom(data.femaleHair);
+      preset.makeup = pickRandom(data.femaleMakeup);
+      preset.eyeshadow = pickRandom(data.femaleEyeshadow);
+      preset.eyebrows = pickRandom(data.femaleEyebrows);
+      preset.lipCombo = pickRandom(data.femaleLipCombos);
+      preset.faceDetails = pickRandom(data.femaleFaceDetails);
+      preset.dollFace = pickRandom(data.femaleDollFace);
+      preset.babyHair = pickRandom(data.femaleBabyHair);
+      preset.lashes = pickRandom(data.femaleLashes);
+      preset.nailShape = pickRandom(data.femaleNailShapes);
+      preset.nailDesign = pickRandom(data.femaleNailDesigns);
+      preset.grooming = "";
+      preset.accessory = pickRandom(data.femaleAccessories);
+      preset.outfitTop = pickRandom(data.femaleOutfitTops);
+      preset.outfitBottom = pickRandom(data.femaleOutfitBottoms);
+      preset.shoeType = pickRandom(data.femaleShoeTypes);
+      preset.shoeBrand = pickRandom(data.femaleShoeBrands);
+      preset.poseBase = pickRandom(data.femalePoseBases);
+      preset.poseStyle = pickRandom(data.femalePoseStyles);
+    }
+  } else if(gender === "Male"){
+    preset.hairStyle = pickRandom(data.maleHair);
+    preset.grooming = pickRandom(data.maleGrooming);
+    preset.makeup = "";
+    preset.eyeshadow = "";
+    preset.eyebrows = "";
+    preset.lipCombo = "";
+    preset.faceDetails = "";
+    preset.dollFace = "";
+    preset.babyHair = "";
+    preset.lashes = "";
+    preset.nailShape = "";
+    preset.nailDesign = "";
+    preset.accessory = pickRandom(data.maleAccessories);
+    preset.outfitTop = pickRandom(data.maleOutfitTops);
+    preset.outfitBottom = pickRandom(data.maleOutfitBottoms);
+    preset.shoeType = pickRandom(data.maleShoeTypes);
+    preset.shoeBrand = pickRandom(data.maleShoeBrands);
+    preset.poseBase = pickRandom(data.malePoseBases);
+    preset.poseStyle = pickRandom(data.malePoseStyles);
+  } else {
+    preset.hairStyle = pickRandom(data.neutralHair);
+    preset.grooming = "";
+    preset.makeup = "";
+    preset.eyeshadow = "";
+    preset.eyebrows = "";
+    preset.lipCombo = "";
+    preset.faceDetails = "";
+    preset.dollFace = "";
+    preset.babyHair = "";
+    preset.lashes = "";
+    preset.nailShape = "";
+    preset.nailDesign = "";
+    preset.accessory = pickRandom(data.neutralAccessories);
+    preset.outfitTop = pickRandom(data.neutralOutfitTops);
+    preset.outfitBottom = pickRandom(data.neutralOutfitBottoms);
+    preset.shoeType = pickRandom(data.neutralShoeTypes);
+    preset.shoeBrand = pickRandom(data.neutralShoeBrands);
+    preset.poseBase = pickRandom(data.neutralPoseBases);
+    preset.poseStyle = pickRandom(data.neutralPoseStyles);
+  }
+
+  if(preset.representationFeatures.includes("Wheelchair user") && !preset.assistiveDevices.includes("Wheelchair")) preset.assistiveDevices.push("Wheelchair");
+  if(preset.representationFeatures.includes("Power wheelchair user") && !preset.assistiveDevices.includes("Power wheelchair")) preset.assistiveDevices.push("Power wheelchair");
+  if(preset.representationFeatures.includes("Cane user") && !preset.assistiveDevices.includes("Cane")) preset.assistiveDevices.push("Cane");
+  if(preset.representationFeatures.includes("Walker user") && !preset.assistiveDevices.includes("Walker")) preset.assistiveDevices.push("Walker");
+  if(preset.representationFeatures.includes("White cane user") && !preset.assistiveDevices.includes("White cane")) preset.assistiveDevices.push("White cane");
+  if(preset.representationFeatures.includes("Forearm crutches") && !preset.assistiveDevices.includes("Forearm crutches")) preset.assistiveDevices.push("Forearm crutches");
+  if(preset.representationFeatures.includes("Hearing aids visible") && !preset.assistiveDevices.includes("Hearing aids")) preset.assistiveDevices.push("Hearing aids");
+  if(preset.representationFeatures.includes("Cochlear implant visible") && !preset.assistiveDevices.includes("Cochlear implant")) preset.assistiveDevices.push("Cochlear implant");
+  if(preset.representationFeatures.includes("Prosthetic arm") && !preset.assistiveDevices.includes("Prosthetic arm")) preset.assistiveDevices.push("Prosthetic arm");
+  if(preset.representationFeatures.includes("Prosthetic leg") && !preset.assistiveDevices.includes("Prosthetic leg")) preset.assistiveDevices.push("Prosthetic leg");
+  if(preset.representationFeatures.includes("Service dog included") && !preset.assistiveDevices.includes("Service dog")) preset.assistiveDevices.push("Service dog");
+
+  preset.assistiveDevices = [...new Set(preset.assistiveDevices)];
+  preset.medicalDevices = [...new Set(preset.medicalDevices)];
+
+  if(preset.assistiveDevices.some(device => ["Wheelchair","Power wheelchair","Walker","White cane","Cane","Forearm crutches","Prosthetic leg"].includes(device))){
+    preset.poseBase = pickRandom(["Confident seated portrait pose","Wheelchair fashion pose","Cane-assisted glam stance","Power stance","Over-the-shoulder stance"]);
+  }
+  return preset;
+}
+function buildSignature(obj){
+  return [obj.gender,obj.mode,obj.hairStyle,obj.hairColor,obj.outfitTop,obj.outfitBottom,obj.shoeType,obj.shoeBrand,obj.poseBase,obj.poseStyle,obj.sceneCategory,obj.sceneLocation,obj.lighting,obj.eyes].join(" | ");
+}
+function applyPresetToForm(preset){
+  controls.gender.value = preset.gender || controls.gender.value;
+  populateByGender();
+  if(preset.mode) controls.mode.value = preset.mode;
+  if(preset.characterTitle) controls.characterTitle.value = preset.characterTitle;
+  if(preset.colorPalette) setSelectedValues(controls.colorPalette, Array.isArray(preset.colorPalette) ? preset.colorPalette : [preset.colorPalette]);
+  if(preset.ethnicity) controls.ethnicity.value = preset.ethnicity;
+  if(preset.skinTone) controls.skinTone.value = preset.skinTone;
+  if(preset.bodyType) setSelectedValues(controls.bodyType, Array.isArray(preset.bodyType) ? preset.bodyType : [preset.bodyType]);
+  if(preset.heightVibe) setSelectedValues(controls.heightVibe, Array.isArray(preset.heightVibe) ? preset.heightVibe : [preset.heightVibe]);
+  if(preset.ageVibe) setSelectedValues(controls.ageVibe, Array.isArray(preset.ageVibe) ? preset.ageVibe : [preset.ageVibe]);
+  if(preset.expressionMood) setSelectedValues(controls.expressionMood, Array.isArray(preset.expressionMood) ? preset.expressionMood : [preset.expressionMood]);
+  if(preset.hairStyle) setSelectedValues(controls.hairStyle, Array.isArray(preset.hairStyle) ? preset.hairStyle : [preset.hairStyle]);
+  if(preset.hairColor) setSelectedValues(controls.hairColor, Array.isArray(preset.hairColor) ? preset.hairColor : [preset.hairColor]);
+  if(preset.eyes) setSelectedValues(controls.eyes, Array.isArray(preset.eyes) ? preset.eyes : [preset.eyes]);
+  if(preset.accessory) setSelectedValues(controls.accessory, Array.isArray(preset.accessory) ? preset.accessory : [preset.accessory]);
+  if(preset.outfitTop) setSelectedValues(controls.outfitTop, Array.isArray(preset.outfitTop) ? preset.outfitTop : [preset.outfitTop]);
+  if(preset.outfitBottom) setSelectedValues(controls.outfitBottom, Array.isArray(preset.outfitBottom) ? preset.outfitBottom : [preset.outfitBottom]);
+  if(preset.shoeType) setSelectedValues(controls.shoeType, Array.isArray(preset.shoeType) ? preset.shoeType : [preset.shoeType]);
+  if(preset.shoeBrand) setSelectedValues(controls.shoeBrand, Array.isArray(preset.shoeBrand) ? preset.shoeBrand : [preset.shoeBrand]);
+  if(preset.handProps) setSelectedValues(controls.handProps, Array.isArray(preset.handProps) ? preset.handProps : [preset.handProps]);
+  if(preset.framingCrop) setSelectedValues(controls.framingCrop, Array.isArray(preset.framingCrop) ? preset.framingCrop : [preset.framingCrop]);
+  if(preset.babyToddlerRole) controls.babyToddlerRole.value = preset.babyToddlerRole;
+  if(preset.babyToddlerHair) setSelectedValues(controls.babyToddlerHair, Array.isArray(preset.babyToddlerHair) ? preset.babyToddlerHair : [preset.babyToddlerHair]);
+  if(preset.babyToddlerOutfit) setSelectedValues(controls.babyToddlerOutfit, Array.isArray(preset.babyToddlerOutfit) ? preset.babyToddlerOutfit : [preset.babyToddlerOutfit]);
+  if(preset.babyToddlerProp) setSelectedValues(controls.babyToddlerProp, Array.isArray(preset.babyToddlerProp) ? preset.babyToddlerProp : [preset.babyToddlerProp]);
+  if(preset.babyToddlerPose) setSelectedValues(controls.babyToddlerPose, Array.isArray(preset.babyToddlerPose) ? preset.babyToddlerPose : [preset.babyToddlerPose]);
+  if(preset.babyToddlerNotes) controls.babyToddlerNotes.value = preset.babyToddlerNotes;
+  if(preset.poseBase) setSelectedValues(controls.poseBase, Array.isArray(preset.poseBase) ? preset.poseBase : [preset.poseBase]);
+  if(preset.poseStyle) setSelectedValues(controls.poseStyle, Array.isArray(preset.poseStyle) ? preset.poseStyle : [preset.poseStyle]);
+  if(preset.sceneCategory) controls.sceneCategory.value = preset.sceneCategory;
+  fillSceneLocationsFromCategory(controls.sceneCategory.value);
+  if(preset.sceneLocation) setSelectedValues(controls.sceneLocation, Array.isArray(preset.sceneLocation) ? preset.sceneLocation : [preset.sceneLocation]);
+  if(preset.weatherAtmosphere) setSelectedValues(controls.weatherAtmosphere, Array.isArray(preset.weatherAtmosphere) ? preset.weatherAtmosphere : [preset.weatherAtmosphere]);
+  if(preset.lighting) setSelectedValues(controls.lighting, Array.isArray(preset.lighting) ? preset.lighting : [preset.lighting]);
+  if(preset.cameraAngle) setSelectedValues(controls.cameraAngle, Array.isArray(preset.cameraAngle) ? preset.cameraAngle : [preset.cameraAngle]);
+  if(preset.styleStrength) controls.styleStrength.value = preset.styleStrength;
+  if(preset.upscale) controls.upscale.value = preset.upscale;
+  if(preset.extraDirection) controls.extraDirection.value = preset.extraDirection;
+  if(preset.customInclusion) controls.customInclusion.value = preset.customInclusion;
+  if(preset.representationFeatures) setSelectedValues(controls.representationFeatures, preset.representationFeatures);
+  if(preset.invisibleFeatures) setSelectedValues(controls.invisibleFeatures, preset.invisibleFeatures);
+  if(preset.assistiveDevices) setSelectedValues(controls.assistiveDevices, preset.assistiveDevices);
+  if(preset.medicalDevices) setSelectedValues(controls.medicalDevices, preset.medicalDevices);
+
+  if(controls.gender.value === "Female"){
+    if(preset.makeup) setSelectedValues(controls.makeup, Array.isArray(preset.makeup) ? preset.makeup : [preset.makeup]);
+    if(preset.eyeshadow) setSelectedValues(controls.eyeshadow, Array.isArray(preset.eyeshadow) ? preset.eyeshadow : [preset.eyeshadow]);
+    if(preset.eyebrows) setSelectedValues(controls.eyebrows, Array.isArray(preset.eyebrows) ? preset.eyebrows : [preset.eyebrows]);
+    if(preset.lipCombo) setSelectedValues(controls.lipCombo, Array.isArray(preset.lipCombo) ? preset.lipCombo : [preset.lipCombo]);
+    if(preset.faceDetails) setSelectedValues(controls.faceDetails, Array.isArray(preset.faceDetails) ? preset.faceDetails : [preset.faceDetails]);
+    if(preset.dollFace) setSelectedValues(controls.dollFace, Array.isArray(preset.dollFace) ? preset.dollFace : [preset.dollFace]);
+    if(preset.babyHair) setSelectedValues(controls.babyHair, Array.isArray(preset.babyHair) ? preset.babyHair : [preset.babyHair]);
+    if(preset.lashes) setSelectedValues(controls.lashes, Array.isArray(preset.lashes) ? preset.lashes : [preset.lashes]);
+    if(preset.nailShape) setSelectedValues(controls.nailShape, Array.isArray(preset.nailShape) ? preset.nailShape : [preset.nailShape]);
+    if(preset.nailDesign) setSelectedValues(controls.nailDesign, Array.isArray(preset.nailDesign) ? preset.nailDesign : [preset.nailDesign]);
+    if(preset.characterPreset) controls.characterPreset.value = preset.characterPreset;
+  } else if(controls.gender.value === "Male"){
+    if(preset.grooming) setSelectedValues(controls.grooming, Array.isArray(preset.grooming) ? preset.grooming : [preset.grooming]);
+  }
+  updateGenderFields();
+}
+function buildModeDescription(mode){
+  const map = {
+    "Ultra-Realistic Editorial": { lead: "Ultra-realistic luxury editorial portrait", style: "Rendered in ultra-realistic luxury portrait style with realistic skin texture, polished styling, cinematic detail, premium composition, elegant color grading, clean anatomy, and professional editorial quality." },
+    "Exaggerated Chibi": { lead: "Glossy ultra-edgy exaggerated chibi style illustration", style: "Rendered in exaggerated glossy chibi style with oversized expressive features, bold outlines, plush proportions, playful attitude, vibrant color, clean anatomy, and polished luxury character design." },
+    "Glossy Bratz Doll": { lead: "Glossy Bratz-inspired fashion doll portrait", style: "Rendered in glossy Bratz-inspired doll style with oversized almond eyes, plush lips, baby hairs, rich glam makeup, polished designer styling, vibrant color, smooth luxury finish, and collectible character energy." },
+    "Glossy 3D Chibi": { lead: "Glossy 3D chibi character illustration", style: "Rendered in glossy 3D chibi cartoon style with luminous highlights, smooth airbrushed shading, toy-like polish, expressive features, cinematic contrast, and premium digital illustration quality." }
+  };
+  return map[mode] || { lead: `${mode} portrait`, style: `Rendered in ${mode.toLowerCase()} style with polished detail, clean anatomy, premium composition, rich textures, confident styling, and professional visual quality.` };
+}
+function formatList(arr){ return arr.length ? arr.join(", ") : ""; }
+function buildRepresentationLine(repFeatures, invisibleFeatures, devices, medicalDevices, customInclusion){
+  const parts = [];
+  if(repFeatures.length) parts.push(`Visible representation details: ${formatList(repFeatures)}.`);
+  if(invisibleFeatures.length) parts.push(`Invisible, neurodivergent, or cognitive representation: ${formatList(invisibleFeatures)}.`);
+  if(devices.length) parts.push(`Assistive devices, mobility aids, or communication supports included naturally and respectfully: ${formatList(devices)}.`);
+  if(medicalDevices.length) parts.push(`Medical devices or adaptive health supports included with stylish, normalized presentation: ${formatList(medicalDevices)}.`);
+  if(customInclusion.trim()) parts.push(`Custom inclusion notes: ${customInclusion.trim()}.`);
+  if(parts.length) parts.push("Present the character as stylish, confident, capable, aspirational, and fully centered in the scene without pity framing, tokenism, or stereotypes.");
+  return parts.join(" ");
+}
+function generatePrompt(){
+  const mode = controls.mode.value;
+  const gender = controls.gender.value.toLowerCase();
+  const modeInfo = buildModeDescription(mode);
+  const repLine = buildRepresentationLine(
+    getSelectedValues(controls.representationFeatures),
+    getSelectedValues(controls.invisibleFeatures),
+    getSelectedValues(controls.assistiveDevices).filter(x => x !== "None"),
+    getSelectedValues(controls.medicalDevices).filter(x => x !== "None"),
+    controls.customInclusion.value
+  );
+
+  let identityLine = "";
+  let beautyLine = "";
+
+  if(gender === "female"){
+    identityLine = `${modeInfo.lead} of a confident female with ${controls.ethnicity.value} features, ${controls.skinTone.value} skin tone, ${joinSelected(controls.eyes)} eyes, plush doll-like glam proportions, glossy lips, defined baby hairs, and polished Bratz-inspired attitude.`;
+    beautyLine = `Hair: ${joinSelected(controls.hairStyle)} hairstyle in ${joinSelected(controls.hairColor)}. Makeup base: ${joinSelected(controls.makeup)}. Eyeshadow: ${joinSelected(controls.eyeshadow)}. Eyebrows: ${joinSelected(controls.eyebrows)}. Lip combo: ${joinSelected(controls.lipCombo)}. Face details: ${joinSelected(controls.faceDetails)}. Doll face proportions: ${joinSelected(controls.dollFace)}. Baby hair intensity: ${joinSelected(controls.babyHair)}. Lashes: ${joinSelected(controls.lashes)}. Nail shape: ${joinSelected(controls.nailShape)}. Nail design: ${joinSelected(controls.nailDesign)}. Accessories: ${joinSelected(controls.accessory)}.`;
+  } else if(gender === "male"){
+    identityLine = `${modeInfo.lead} of a confident male with ${controls.ethnicity.value} features, ${controls.skinTone.value} skin tone, ${joinSelected(controls.eyes)} eyes.`;
+    beautyLine = `Hair: ${joinSelected(controls.hairStyle)} hairstyle in ${joinSelected(controls.hairColor)}. Grooming: ${joinSelected(controls.grooming)}. Accessories: ${joinSelected(controls.accessory)}.`;
+  } else {
+    identityLine = `${modeInfo.lead} of a confident nonbinary person with ${controls.ethnicity.value} features, ${controls.skinTone.value} skin tone, ${joinSelected(controls.eyes)} eyes.`;
+    beautyLine = `Hair: ${joinSelected(controls.hairStyle)} hairstyle in ${joinSelected(controls.hairColor)}. Accessories: ${joinSelected(controls.accessory)}.`;
+  }
+
+  const count = parseInt(controls.characterCount.value || "1", 10);
+  const shouldBuildGroup = controls.builderMode.value === "Multi-Character" || count > 1 || controls.groupNotes.value.trim() !== "";
+  const additionalCharacters = [];
+  if(shouldBuildGroup){
+    for(let i = 2; i <= count; i++){
+      const built = buildAdditionalCharacter(i);
+      if(built) additionalCharacters.push(built);
+    }
+  }
+
+  const groupSection = shouldBuildGroup ? `
+
+Group / family setup:
+Group type: ${controls.groupType.value}.
+Character count: ${controls.characterCount.value}.
+Group mood: ${controls.groupMood.value}.
+Group pose: ${controls.groupPose.value}.
+Coordination style: ${controls.coordinationStyle.value}.
+Event story: ${controls.eventStory.value}.
+Event action: ${controls.eventAction.value}.
+Event props: ${getSelectedValues(controls.eventProps).join(", ") || "none"}.
+Group scene vibe: ${controls.groupSceneOverride.value}.
+Group notes: ${controls.groupNotes.value.trim() || "none"}.
+
+Primary character:
+` : "";
+
+  const additionalSection = shouldBuildGroup ? `
+
+Additional characters:
+${additionalCharacters.length ? additionalCharacters.join("\n") : "Character 2, Character 3, and Character 4 can be added in the family add-on cards if needed."}
+` : "";
+
+  const output = `${controls.characterTitle.value ? "Character title: " + controls.characterTitle.value + ".\n\n" : ""}${shouldBuildGroup ? "Multi-character luxury editorial portrait.\n" : ""}${identityLine}
+
+Mode: ${mode}.${groupSection}
+Color palette: ${joinSelected(controls.colorPalette)}.
+Body type: ${joinSelected(controls.bodyType)}.
+Height: ${joinSelected(controls.heightVibe)}.
+Age vibe: ${joinSelected(controls.ageVibe)}.
+Expression / mood: ${joinSelected(controls.expressionMood)}.
+${beautyLine}
+Outfit top: ${joinSelected(controls.outfitTop)}.
+Outfit bottom: ${joinSelected(controls.outfitBottom)}.
+Shoe type: ${joinSelected(controls.shoeType)}.
+Shoe brand: ${joinSelected(controls.shoeBrand)}.
+Hand props: ${joinSelected(controls.handProps)}.
+Pose base: ${joinSelected(controls.poseBase)}.
+Pose style: ${joinSelected(controls.poseStyle)}.
+Scene category: ${controls.sceneCategory.value}.
+Scene location: ${joinSelected(controls.sceneLocation)}.
+Background weather / atmosphere: ${joinSelected(controls.weatherAtmosphere)}.
+Lighting: ${joinSelected(controls.lighting)}.
+Camera angle: ${joinSelected(controls.cameraAngle)}.
+Framing / crop: ${joinSelected(controls.framingCrop)}.${additionalSection}
+
+${repLine}
+
+Baby / toddler role: ${controls.babyToddlerRole.value || "None / Skip"}.
+Baby / toddler hair: ${joinSelected(controls.babyToddlerHair)}.
+Baby / toddler outfit: ${joinSelected(controls.babyToddlerOutfit)}.
+Baby / toddler prop: ${joinSelected(controls.babyToddlerProp)}.
+Baby / toddler pose: ${joinSelected(controls.babyToddlerPose)}.
+Baby / toddler notes: ${controls.babyToddlerNotes.value.trim() || "None / Skip"}.
+
+Image style strength: ${controls.styleStrength.value}.
+Full body visible, head fully in frame, vertical 9:16 format, ${controls.upscale.value}.
+Extra creative direction: ${controls.extraDirection.value.trim()}${(controls.builderMode.value === "Multi-Character" || parseInt(controls.characterCount.value || "1", 10) > 1) ? ", keep all characters proportionally balanced, cohesive, and naturally interacting as a group" : ""}.
+
+${modeInfo.style}`;
+
+  controls.output.textContent = output;
+  return output;
+}
+function getSavedPrompts(){ return JSON.parse(localStorage.getItem("gggu_character_saved_prompts") || "[]"); }
+function setSavedPrompts(arr){ localStorage.setItem("gggu_character_saved_prompts", JSON.stringify(arr)); }
+function showCopyStatus(message, isError = false){
+  controls.copyStatus.textContent = message;
+  controls.copyStatus.style.color = isError ? "#fca5a5" : "#93c5fd";
+  clearTimeout(showCopyStatus.timer);
+  showCopyStatus.timer = setTimeout(() => { controls.copyStatus.textContent = ""; }, 2200);
+}
+async function copyText(text){
+  if(!text || text === "Your generated prompt will show here."){ showCopyStatus("Nothing to copy yet.", true); return false; }
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+      showCopyStatus("Prompt copied.");
+      return true;
+    }
+  }catch(e){}
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.setAttribute("readonly", "");
+  ta.style.position = "fixed"; ta.style.left = "-9999px";
+  document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
+  let copied = false;
+  try{ copied = document.execCommand("copy"); }catch(e){ copied = false; }
+  document.body.removeChild(ta);
+  if(copied){ showCopyStatus("Prompt copied."); return true; }
+  showCopyStatus("Copy failed. Try Ctrl+C.", true);
+  return false;
+}
+function savePrompt(){
+  const prompt = generatePrompt();
+  if(!prompt || prompt === "Your generated prompt will show here.") return;
+  const saved = getSavedPrompts();
+  saved.unshift({ id: Date.now(), text: prompt });
+  setSavedPrompts(saved);
+  renderSavedPrompts();
+  renderSavedBuilds();
+}
+function exportPrompts(){
+  const saved = getSavedPrompts();
+  if(!saved.length) return;
+  const content = saved.map((item, index) => `PROMPT ${index + 1}\n\n${item.text}`).join("\n\n------------------------------\n\n");
+  const blob = new Blob([content], { type: "text/plain" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "glamorousgrammyglowup-character-inspired-saved-prompts.txt";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+}
+function deleteSavedPrompt(id){
+  const saved = getSavedPrompts().filter(item => item.id !== id);
+  setSavedPrompts(saved);
+  renderSavedPrompts();
+  renderSavedBuilds();
+}
+function clearSavedPrompts(){
+  localStorage.removeItem("gggu_character_saved_prompts");
+  renderSavedPrompts();
+  renderSavedBuilds();
+}
+
+function collectBuildData(){
+  const build = {};
+  Object.keys(controls).forEach(key => {
+    const el = controls[key];
+    if(!el) return;
+    if(el.tagName === "SELECT" && el.multiple){
+      build[key] = getSelectedValues(el);
+    } else {
+      build[key] = el.value;
+    }
+  });
+  return build;
+}
+function applyBuildData(build){
+  Object.keys(build).forEach(key => {
+    if(!controls[key]) return;
+    const el = controls[key];
+    if(el.tagName === "SELECT" && el.multiple){
+      setSelectedValues(el, build[key] || []);
+    } else {
+      el.value = build[key];
+    }
+  });
+  updateGenderFields();
+  updateGroupCards();
+  fillSceneLocationsFromCategory(controls.sceneCategory.value);
+  Object.keys(build).forEach(key => {
+    if(!controls[key]) return;
+    const el = controls[key];
+    if(el.tagName === "SELECT" && el.multiple){
+      setSelectedValues(el, build[key] || []);
+    }
+  });
+  generatePrompt();
+}
+function getSavedBuilds(){ return JSON.parse(localStorage.getItem("gggu_full_builds") || "[]"); }
+function setSavedBuilds(arr){ localStorage.setItem("gggu_full_builds", JSON.stringify(arr)); }
+function saveFullBuild(){
+  const name = controls.characterTitle.value.trim() || `Build ${new Date().toLocaleString()}`;
+  const builds = getSavedBuilds();
+  builds.unshift({ id: Date.now(), name, data: collectBuildData() });
+  setSavedBuilds(builds);
+  renderSavedBuilds();
+  showCopyStatus("Full build saved.");
+}
+function exportBuilds(){
+  const builds = getSavedBuilds();
+  if(!builds.length) return;
+  const blob = new Blob([JSON.stringify(builds, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "glamorousgrammyglowup-full-builds.json";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+function deleteBuild(id){
+  const builds = getSavedBuilds().filter(item => item.id !== id);
+  setSavedBuilds(builds);
+  renderSavedBuilds();
+}
+function renderSavedBuilds(){
+  controls.savedBuilds.innerHTML = "";
+  const builds = getSavedBuilds();
+  if(!builds.length){
+    controls.savedBuilds.innerHTML = '<div class="saved-card"><p>No saved full builds yet.</p></div>';
+    return;
+  }
+  builds.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "saved-card";
+    const title = document.createElement("p");
+    title.textContent = item.name;
+    const actions = document.createElement("div");
+    actions.className = "saved-actions";
+
+    const loadBtn = document.createElement("button");
+    loadBtn.className = "primary";
+    loadBtn.type = "button";
+    loadBtn.textContent = "Load Build";
+    loadBtn.addEventListener("click", () => applyBuildData(item.data));
+
+    const delBtn = document.createElement("button");
+    delBtn.className = "danger";
+    delBtn.type = "button";
+    delBtn.textContent = "Delete";
+    delBtn.addEventListener("click", () => deleteBuild(item.id));
+
+    actions.appendChild(loadBtn);
+    actions.appendChild(delBtn);
+    card.appendChild(title);
+    card.appendChild(actions);
+    controls.savedBuilds.appendChild(card);
+  });
+}
+
+function renderSavedPrompts(){
+  const saved = getSavedPrompts();
+  controls.savedList.innerHTML = "";
+  if(!saved.length){
+    controls.savedList.innerHTML = `<div class="saved-card"><p>No saved prompts yet.</p></div>`;
+    return;
+  }
+  saved.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "saved-card";
+    const text = document.createElement("p");
+    text.textContent = item.text;
+    const actions = document.createElement("div");
+    actions.className = "saved-actions";
+
+    const copyBtn = document.createElement("button");
+    copyBtn.className = "ghost"; copyBtn.type = "button"; copyBtn.textContent = "Copy";
+    copyBtn.addEventListener("click", () => copyText(item.text));
+
+    const loadBtn = document.createElement("button");
+    loadBtn.className = "primary"; loadBtn.type = "button"; loadBtn.textContent = "Load";
+    loadBtn.addEventListener("click", () => {
+      controls.output.textContent = item.text;
+      showCopyStatus("Saved prompt loaded.");
+    });
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.className = "danger"; deleteBtn.type = "button"; deleteBtn.textContent = "Delete";
+    deleteBtn.addEventListener("click", () => deleteSavedPrompt(item.id));
+
+    actions.appendChild(copyBtn);
+    actions.appendChild(loadBtn);
+    actions.appendChild(deleteBtn);
+    card.appendChild(text);
+    card.appendChild(actions);
+    controls.savedList.appendChild(card);
+  });
+}
+function smartRandomize(){
+  const gender = controls.gender.value;
+  let tries = 0, preset, signature = "";
+  do{
+    preset = smartPickForGender(gender);
+    signature = buildSignature(preset);
+    tries++;
+  } while((signature === lastRandomSignature || recentSignatures.includes(signature)) && tries < 20);
+  lastRandomSignature = signature;
+  recentSignatures.push(signature);
+  if(recentSignatures.length > 8) recentSignatures.shift();
+  applyPresetToForm(preset);
+  generatePrompt();
+}
+
+controls.gender.addEventListener("change", () => {
+  populateByGender();
+  controls.mode.value = controls.gender.value === "Female" ? "Glossy Bratz Doll" : "Exaggerated Chibi";
+  generatePrompt();
+});
+controls.sceneCategory.addEventListener("change", () => {
+  fillSceneLocationsFromCategory(controls.sceneCategory.value);
+  generatePrompt();
+});
+controls.builderMode.addEventListener("change", () => { updateGroupCards(); generatePrompt(); });
+controls.characterCount.addEventListener("change", () => { updateGroupCards(); generatePrompt(); });
+controls.groupType.addEventListener("change", generatePrompt);
+controls.groupMood.addEventListener("change", generatePrompt);
+controls.groupPose.addEventListener("change", generatePrompt);
+controls.coordinationStyle.addEventListener("change", generatePrompt);
+controls.eventStory.addEventListener("change", generatePrompt);
+controls.eventAction.addEventListener("change", generatePrompt);
+controls.eventProps.addEventListener("change", generatePrompt);
+controls.groupSceneOverride.addEventListener("change", generatePrompt);
+controls.groupNotes.addEventListener("input", generatePrompt);
+controls.colorPalette.addEventListener("change", generatePrompt);
+controls.framingCrop.addEventListener("change", generatePrompt);
+controls.styleStrength.addEventListener("change", generatePrompt);
+controls.babyToddlerRole.addEventListener("change", generatePrompt);
+controls.babyToddlerHair.addEventListener("change", generatePrompt);
+controls.babyToddlerOutfit.addEventListener("change", generatePrompt);
+controls.babyToddlerProp.addEventListener("change", generatePrompt);
+controls.babyToddlerPose.addEventListener("change", generatePrompt);
+controls.babyToddlerNotes.addEventListener("input", generatePrompt);
+controls.characterPreset.addEventListener("change", () => {
+  if(controls.gender.value === "Female") applyFemaleCharacterPreset(controls.characterPreset.value);
+});
+
+el("generateBtn").addEventListener("click", generatePrompt);
+el("randomBtn").addEventListener("click", smartRandomize);
+el("saveBtn").addEventListener("click", savePrompt);
+el("copyBtn").addEventListener("click", () => copyText(controls.output.textContent.trim()));
+el("exportBtn").addEventListener("click", exportPrompts);
+if (el("saveBuildBtn")) el("saveBuildBtn").addEventListener("click", saveFullBuild);
+if (el("exportBuildsBtn")) el("exportBuildsBtn").addEventListener("click", exportBuilds);
+el("clearSavedBtn").addEventListener("click", clearSavedPrompts);
+
+populateByGender();
+if (controls.mode && [...controls.mode.options].some(opt => opt.value === "Glossy Bratz Doll")) controls.mode.value = "Glossy Bratz Doll";
+if (controls.characterPreset && data.characterPresets && data.characterPresets.length) controls.characterPreset.value = data.characterPresets[0];
+updateGroupCards();
+if (controls.characterPreset && controls.gender.value === "Female") applyFemaleCharacterPreset(controls.characterPreset.value);
+renderSavedPrompts();
+if (typeof renderSavedBuilds === "function" && controls.savedBuilds) renderSavedBuilds();
+</script>
+
+<footer style="margin-top:40px;padding:24px 12px;text-align:center;border-top:1px solid #2d3a63;color:#cbd5e1;line-height:1.8;">
+  <div style="font-weight:700;color:#F59E0B;font-size:18px;">GlamorousGrammyGlowUp</div>
+  <div style="margin-bottom:10px;">AI Creator Studio — Where AI Meets Glam Creativity</div>
+  <div>TikTok: @promptlikeglam</div>
+  <div>YouTube: @Glamorousaiprompts</div>
+  <div>Facebook: Glam AI For Beginners</div>
+  <div>Facebook Group: Glam AI For Beginners Community</div>
+  <div>Instagram: @glam_ai_for_beginners</div>
+  <div>Pinterest: glamaiforbeginners</div>
+  <div style="margin-top:10px;">Business Email: glamorousgrammyglowup@gmail.com</div>
+  <div style="margin-top:10px;font-size:13px;color:#94a3b8;">© 2026 GlamorousGrammyGlowUp — All Rights Reserved.</div>
+</footer>
+
+</body>
+</html>
